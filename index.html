@@ -1375,19 +1375,30 @@ function buildFloor(host){
 window.__setPlan=function(src,ar){PLAN.src=src||'';if(ar)PLAN.ar=ar;
  HOSTS.forEach(function(h){var el=$(h);if(!el)return;el.dataset.built='';el.classList.remove('imgmode','zoomed');el.innerHTML='';var c=el.closest('.mapcard');if(c)c.classList.remove('imgcard')});
  HOSTS.forEach(function(h){var el=$(h);if(el)updateFloor(el)});fitPlan()};
+function markRoomDots(host,deptId){
+ var b=deptId?(PLAN.boxes[deptId]||null):null;
+ [].slice.call(host.querySelectorAll('.agent-dot')).forEach(function(e){
+  var inRoom=false;
+  if(b){
+   var px=parseFloat(e.style.getPropertyValue('--px')), py=parseFloat(e.style.getPropertyValue('--py'));
+   if(!isNaN(px)&&!isNaN(py)) inRoom=(px>=b[0]-0.6&&px<=b[0]+b[2]+0.6&&py>=b[1]-0.6&&py<=b[1]+b[3]+0.6);
+  }
+  e.classList.toggle('inroom',inRoom);
+ });
+}
 function planZoom(host,deptId){
  if(!host)return;
  var layer=host.querySelector('.planlayer');if(!layer)return;
  if(!deptId){host.classList.remove('zoomed');delete host.dataset.zoom;S.selDept=null;
   layer.style.transform='none';
-  updateFloor(host);var c0=host.closest('.mapcard');if(c0)placeLabels(host,c0);return}
+  updateFloor(host);markRoomDots(host,null);var c0=host.closest('.mapcard');if(c0)placeLabels(host,c0);return}
  var b=PLAN.boxes[deptId];if(!b)return;
  var cx=b[0]+b[2]/2,cy=b[1]+b[3]/2;
  var z=Math.min(100/b[2],100/b[3])*0.9;z=Math.max(1.2,Math.min(z,4.5));
  host.classList.add('zoomed');host.dataset.zoom=deptId;
  layer.style.transform='translate('+(-(cx-50)*z).toFixed(3)+'%,'+(-(cy-50)*z).toFixed(3)+'%) scale('+z.toFixed(3)+')';
  host.style.setProperty('--inv',String((1/z).toFixed(3)));
- S.selDept=deptId;updateFloor(host);var c1=host.closest('.mapcard');if(c1)placeLabels(host,c1);
+ S.selDept=deptId;updateFloor(host);markRoomDots(host,deptId);var c1=host.closest('.mapcard');if(c1)placeLabels(host,c1);
 }
 function renderRoomBar(host){
  if(!host||!host.classList.contains('imgmode'))return;
@@ -2710,4 +2721,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 </body>
-                                 </html>
+          </html>
