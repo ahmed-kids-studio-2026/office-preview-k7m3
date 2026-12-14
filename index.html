@@ -2334,6 +2334,10 @@ function simStart(){
 }
 function simStop(){
  SIM.running=false;S.sim.running=false;clearTimeout(SIM.timer);renderHeaderInfo();save();
+ try{
+  [300,900,1600,2600].forEach(function(t){setTimeout(function(){HOSTS.forEach(function(h){var el=$(h);if(el&&el.classList.contains('imgmode'))resolveDots(el)})},t)});
+  window.addEventListener('resize',function(){HOSTS.forEach(function(h){var el=$(h);if(el&&el.classList.contains('imgmode'))resolveDots(el)})});
+ }catch(e){}
 }
 function scheduleTick(){
  clearTimeout(SIM.timer);
@@ -2672,4 +2676,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 </body>
-  </html>
+   </html>
