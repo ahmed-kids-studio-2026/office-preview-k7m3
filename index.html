@@ -607,6 +607,7 @@ button,input,select,textarea{font-family:inherit}
 @media(max-width:820px){
  .mapcard.imgcard{padding:8px}
  .floor.imgmode .agent-dot{width:74px}
+ @media (max-width:640px){.floor.imgmode .agent-dot{width:40px}.floor.imgmode .agent-dot .av{width:22px;height:22px;font-size:9px;border-width:1.5px}.floor.imgmode .agent-dot .nm{font-size:8.5px;line-height:10px;max-width:44px;padding:0 3px}}
  .floor.imgmode .agent-dot .av{width:32px;height:32px;font-size:11px;border-width:2px}
  .floor.imgmode .agent-dot .nm{display:none}
 }
@@ -1415,8 +1416,8 @@ function resolveDots(host){
   for(var i=0;i<boxes.length;i++)for(var j=i+1;j<boxes.length;j++){
    var a=boxes[i],b=boxes[j];
    if(a.x<b.x+b.w-3&&b.x<a.x+a.w-3&&a.y<b.y+b.h-3&&b.y<a.y+a.h-3){
-    var py=parseFloat(b.e.style.getPropertyValue('--py'));if(isNaN(py))py=50;
-    var px=parseFloat(b.e.style.getPropertyValue('--px'));if(isNaN(px))px=50;
+    var py=parseFloat(b.e.dataset.py0||b.e.style.getPropertyValue('--py'));if(isNaN(py))py=50;
+    var px=parseFloat(b.e.dataset.px0||b.e.style.getPropertyValue('--px'));if(isNaN(px))px=50;
     var sy=(b.h+6)/hh*100,sx=(b.w+6)/hw*100;
     if(py+sy<=94){py+=sy;}
     else if(px-sx>=4){px-=sx;}
@@ -1486,7 +1487,7 @@ function updateFloor(host){
   var el=host.querySelector('.agent-dot[data-agent="'+a.id+'"]');if(!el)return;
   var st=STATUS[a.status]||STATUS.available;
   var p=posFor(host,a,a.dept);
-  if(p){if(p.pct){el.style.setProperty('--px',p.x+'%');el.style.setProperty('--py',p.y+'%')}
+  if(p){if(p.pct){el.style.setProperty('--px',p.x+'%');el.style.setProperty('--py',p.y+'%');el.dataset.px0=p.x;el.dataset.py0=p.y}
    else{el.style.transform='translate('+p.x+'px,'+p.y+'px) rotateZ(36deg) rotateX(-50deg)'}}
   el.querySelector('.av').style.setProperty('--sc',st.c);
   el.querySelector('.av').setAttribute('title',a.name+' — '+st.label);
@@ -1501,7 +1502,7 @@ function updateFloor(host){
 function fitPlan(){
  var host=$('#floorHome');if(!host)return;
  var card=host.closest('.mapcard');if(!card)return;
- if(host.classList.contains('imgmode')){host.style.setProperty('--ps','1');placeLabels(host,card);return}
+ if(host.classList.contains('imgmode')){host.style.setProperty('--ps','1');placeLabels(host,card);if(typeof resolveDots==='function')resolveDots(host);return}
  var cw=card.clientWidth-16, ch=card.clientHeight-56;
  if(cw<40||ch<40)return;
  host.style.setProperty('--ps','1');
@@ -2671,4 +2672,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 </body>
-   </html>
+  </html>
