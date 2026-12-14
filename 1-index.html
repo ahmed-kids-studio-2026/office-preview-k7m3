@@ -603,6 +603,22 @@ button,input,select,textarea{font-family:inherit}
  .floor.imgmode .agent-dot .av{width:32px;height:32px;font-size:11px;border-width:2px}
  .floor.imgmode .agent-dot .nm{display:none}
 }
+/* ===== v7: plan layer zoom (room drill-down) ===== */
+.floor.imgmode .planlayer{position:absolute;inset:0;transform:translate(calc(var(--tx,0)*1%),calc(var(--ty,0)*1%)) scale(var(--pz,1.12));transform-origin:50% 50%;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+.floor.imgmode .zone{transition:opacity .3s,border-color .2s,background .2s}
+.floor.imgmode.zoomed .zone{opacity:.10}
+.floor.imgmode.zoomed .zone.sel{opacity:1}
+.floor.imgmode.zoomed .agent-dot{opacity:.12}
+.floor.imgmode.zoomed .agent-dot.inroom{opacity:1;transform:translate(-50%,-50%) scale(calc(1 / var(--pz,1.12)))!important}
+.roomback{position:absolute;top:8px;inset-inline-start:8px;z-index:14;display:none}
+.floor.imgmode.zoomed .roomback{display:inline-flex}
+.roombar{position:absolute;inset-inline:8px;bottom:8px;z-index:13;display:none;align-items:center;gap:6px;flex-wrap:wrap;
+ background:rgba(9,14,26,.93);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:7px 9px;color:#eaf0f8}
+.floor.imgmode.zoomed .roombar{display:flex}
+.roombar b{font-size:13px;display:inline-flex;align-items:center;gap:5px}
+.roombar .chip{font-size:10.5px}
+@media(max-width:820px){.roombar{padding:6px 7px}.roombar b{font-size:12px}.roombar .chip{font-size:10px}}
+
 /* ===== v6.1: mobile map card = head + map + chips + legend, all inside card width ===== */
 @media(max-width:820px){
  .mapcard{height:auto!important;display:block!important;padding:8px!important}
@@ -1145,10 +1161,10 @@ var DEPTS=[
 var ZONE_ORDER=['marketing','design','dev','meeting','review','production','manager','waiting','blocked'];
 /* ===== v6: base plan image (generated in the studio). Empty = drawn CSS plan.
    boxes are [left%, top%, width%, height%] of the image; agents + lines ride on top. ===== */
-var PLAN={src:'plan.jpg',ar:(1600/1100),boxes:{
- marketing:[18,30,20,22],design:[28,12,20,20],dev:[62,38,24,26],
- meeting:[45,58,18,20],review:[10,45,17,22],production:[33,55,12,16],
- manager:[40,70,16,18],waiting:[78,28,14,16],blocked:[88,42,9,12]}};
+var PLAN={src:'3-plan.jpg',ar:(1580/1052),base:1.12,boxes:{
+ marketing:[17.6,31.4,20.3,23.0],design:[27.7,12.5,20.3,20.9],dev:[62.2,39.7,24.3,27.2],
+ meeting:[44.9,60.6,18.2,20.9],review:[9.5,47.1,17.2,23.0],production:[32.8,57.5,12.2,16.7],
+ manager:[39.9,73.2,16.2,18.8],waiting:[78.4,29.3,14.2,16.7],blocked:[88.5,43.9,9.1,12.5]}};
 var STAGES=['marketing','design','dev','review','production'];
 var STAGE_AR=STAGES.map(function(s){return dept(s).name});
 var STATUS={
@@ -1332,9 +1348,15 @@ function buildFloor(host){
    return '<div class="zone" data-zone="'+id+'" style="--zc:'+d.color+';--zx:'+b[0]+'%;--zy:'+b[1]+'%;--zw:'+b[2]+'%;--zh:'+b[3]+'%">'+
     '<div class="zhead"><span class="zi">'+d.icon+'</span><span class="zn">'+esc(d.name)+'</span></div></div>';
   }).join('');
-  host.innerHTML='<img class="planimg" alt="مخطط المكتب" src="'+PLAN.src+'">'+zs+
-   '<div class="agents-layer"></div><svg class="pathsvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>';
+  host.innerHTML='<button class="btn sm roomback" data-room-back="1"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg> رجوع للمكتب</button>'+
+   '<div class="planlayer"><img class="planimg" alt="مخطط المكتب" src="'+PLAN.src+'">'+zs+
+   '<div class="agents-layer"></div><svg class="pathsvg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>';
   host.dataset.built='1';
+  host.addEventListener('click',function(ev){
+   if(!host.classList.contains('zoomed'))return;
+   if(ev.target.closest('[data-zone]')||ev.target.closest('.agent-dot')||ev.target.closest('.roombar')||ev.target.closest('[data-room-back]'))return;
+   planZoom(host,null);
+  });
   var im=host.querySelector('.planimg');
   if(im){im.addEventListener('load',function(){if(im.naturalWidth&&im.naturalHeight){PLAN.ar=im.naturalWidth/im.naturalHeight;host.style.setProperty('--ar',String(PLAN.ar));setTimeout(function(){updateFloor(host);fitPlan()},20)}})}
   return;
@@ -1343,8 +1365,36 @@ function buildFloor(host){
  host.dataset.built='1';
 }
 window.__setPlan=function(src,ar){PLAN.src=src||'';if(ar)PLAN.ar=ar;
- HOSTS.forEach(function(h){var el=$(h);if(!el)return;el.dataset.built='';el.classList.remove('imgmode');el.innerHTML='';var c=el.closest('.mapcard');if(c)c.classList.remove('imgcard')});
+ HOSTS.forEach(function(h){var el=$(h);if(!el)return;el.dataset.built='';el.classList.remove('imgmode','zoomed');el.innerHTML='';var c=el.closest('.mapcard');if(c)c.classList.remove('imgcard')});
  HOSTS.forEach(function(h){var el=$(h);if(el)updateFloor(el)});fitPlan()};
+function planZoom(host,deptId){
+ if(!host)return;
+ var layer=host.querySelector('.planlayer');if(!layer)return;
+ if(!deptId){host.classList.remove('zoomed');delete host.dataset.zoom;S.selDept=null;
+  layer.style.setProperty('--pz',String(PLAN.base||1.12));layer.style.setProperty('--tx','0');layer.style.setProperty('--ty','0');
+  updateFloor(host);var c0=host.closest('.mapcard');if(c0)placeLabels(host,c0);return}
+ var b=PLAN.boxes[deptId];if(!b)return;
+ var cx=b[0]+b[2]/2,cy=b[1]+b[3]/2;
+ var z=Math.min(100/b[2],100/b[3])*0.9;z=Math.max(1.2,Math.min(z,4.5));
+ host.classList.add('zoomed');host.dataset.zoom=deptId;
+ layer.style.setProperty('--pz',String(z));
+ layer.style.setProperty('--tx',String(-(cx-50)*z));
+ layer.style.setProperty('--ty',String(-(cy-50)*z));
+ S.selDept=deptId;updateFloor(host);var c1=host.closest('.mapcard');if(c1)placeLabels(host,c1);
+}
+function renderRoomBar(host){
+ if(!host||!host.classList.contains('imgmode'))return;
+ var id=host.dataset.zoom;
+ var bar=host.querySelector('.roombar');
+ if(!id){if(bar)bar.remove();return}
+ var d=dept(id);
+ var ags=S.agents.filter(function(a){return a.dept===id});
+ var tks=S.tasks.filter(function(t){return t.dept===id&&t.status!=='done'});
+ if(!bar){bar=document.createElement('div');bar.className='roombar';host.appendChild(bar)}
+ bar.innerHTML='<b>'+d.icon+' '+esc(d.name)+'</b><span class="dmuted" style="font-size:11px">'+ags.length+' وكيل · '+tks.length+' مهمة</span>'+
+  '<span style="flex:1"></span>'+(tks.length?tks.slice(0,3).map(chipHTML).join(''):'<span class="dmuted" style="font-size:11px">مفيش مهام مفتوحة</span>')+
+  '<button class="btn sm" data-room-dept="'+id+'">تفاصيل القسم</button>';
+}
 window.__planInfo=function(){var h=$('#floorHome');if(!h)return null;var c=h.closest('.mapcard');
  return {imgmode:h.classList.contains('imgmode'),src:PLAN.src,ar:PLAN.ar,floorW:h.offsetWidth,floorH:h.offsetHeight,cardW:c?c.clientWidth:0,dots:h.querySelectorAll('.agent-dot').length}};
 function posFor(host,a,deptId){
@@ -1402,7 +1452,9 @@ function updateFloor(host){
   var t=a.task?task(a.task):null;
   el.querySelector('.tlbl').textContent=t?t.title:(st.label);
   el.classList.toggle('moving',!!moving[a.id]);
+  el.classList.toggle('inroom',host.dataset.zoom===a.dept);
  });
+ renderRoomBar(host);
 }
 function fitPlan(){
  var host=$('#floorHome');if(!host)return;
@@ -1433,12 +1485,16 @@ function placeLabels(host,card){
  if(!leg){leg=document.createElement('div');leg.className='mlegend';card.appendChild(leg)}
  leg.innerHTML=ZONE_ORDER.map(function(id){var d=dept(id);return '<span><i style="background:'+d.color+'"></i>'+esc(d.name)+'</span>'}).join('');
  var cr=card.getBoundingClientRect();
+ var zoom=host.dataset.zoom;
  ZONE_ORDER.forEach(function(id){
   var z=host.querySelector('[data-zone="'+id+'"]');if(!z)return;
   var d=dept(id);var r=z.getBoundingClientRect();
   var el=layer.querySelector('[data-l="'+id+'"]');
   if(!el){el=document.createElement('div');el.className='plabel';el.dataset.l=id;layer.appendChild(el)}
   el.innerHTML='<i style="background:'+d.color+'"></i>'+esc(d.name);
+  if(zoom){if(id!==zoom){el.style.display='none';return}
+   el.style.display='flex';el.style.left='50%';el.style.top='8px';el.style.transform='translate(-50%,0)';return}
+  el.style.display='flex';
   var mob=window.innerWidth<=820;
   var imgm=host.classList.contains('imgmode');
   var lx=r.left-cr.left+(mob?6:r.width/2), ly=r.top-cr.top+(mob?8:(imgm?r.height*0.86:4));
@@ -2440,7 +2496,11 @@ document.addEventListener('click',function(ev){
  var ag=t.closest('[data-agent]');if(ag){openAgent(ag.dataset.agent);return}
  var pj=t.closest('[data-project]');if(pj){openProject(pj.dataset.project);return}
  var dp=t.closest('[data-dept-open]');if(dp){openDept(dp.dataset.deptOpen);return}
- var zn=t.closest('.zone[data-zone]');if(zn){openDept(zn.dataset.zone);return}
+ var rb=t.closest('[data-room-back]');if(rb){planZoom(rb.closest('.floor'),null);return}
+ var rd=t.closest('[data-room-dept]');if(rd){openDept(rd.dataset.roomDept);return}
+ var zn=t.closest('.zone[data-zone]');if(zn){var fl=zn.closest('.floor');
+  if(fl&&fl.classList.contains('imgmode')){var zid=fl.dataset.zoom===zn.dataset.zone?null:zn.dataset.zone;planZoom(fl,zid)}
+  else{openDept(zn.dataset.zone)}return}
  var ss=t.closest('[data-set-status]');if(ss){var p=ss.dataset.setStatus.split('|');setAgentStatus(p[0],p[1]);return}
  var sm=t.closest('[data-send-msg]');if(sm){
   var inp=$('#msgIn');var txt=inp&&inp.value.trim();
