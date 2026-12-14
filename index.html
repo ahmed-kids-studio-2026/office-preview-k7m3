@@ -1403,6 +1403,31 @@ function renderRoomBar(host){
 }
 window.__planInfo=function(){var h=$('#floorHome');if(!h)return null;var c=h.closest('.mapcard');
  return {imgmode:h.classList.contains('imgmode'),src:PLAN.src,ar:PLAN.ar,floorW:h.offsetWidth,floorH:h.offsetHeight,cardW:c?c.clientWidth:0,dots:h.querySelectorAll('.agent-dot').length}};
+
+function resolveDots(host){
+ if(!host||!host.classList.contains('imgmode'))return;
+ var els=[].slice.call(host.querySelectorAll('.agent-dot'));
+ if(els.length<2)return;
+ var hh=host.clientHeight; if(!hh)return;
+ var boxes=els.map(function(e){var r=e.getBoundingClientRect();return {e:e,x:r.left,y:r.top,w:r.width,h:r.height}});
+ for(var pass=0;pass<10;pass++){
+  var moved=false;
+  for(var i=0;i<boxes.length;i++)for(var j=0;j<boxes.length;j++){
+   if(i===j)continue;
+   var a=boxes[i],b=boxes[j];
+   if(a.x<b.x+b.w-3&&b.x<a.x+a.w-3&&a.y<b.y+b.h-3&&b.y<a.y+a.h-3){
+    var cur=parseFloat(b.e.style.getPropertyValue('--py'));if(isNaN(cur))cur=50;
+    var step=(b.h+5)/hh*100;
+    var next=cur+step;
+    if(next>96)next=Math.max(4,cur-step*1.5);
+    b.e.style.setProperty('--py',next.toFixed(2)+'%');
+    var r=b.e.getBoundingClientRect();b.x=r.left;b.y=r.top;b.w=r.width;b.h=r.height;
+    moved=true;
+   }
+  }
+  if(!moved)break;
+ }
+}
 function posFor(host,a,deptId){
  var zone=host.querySelector('[data-zone="'+deptId+'"]');
  if(!zone)return null;
@@ -1468,6 +1493,7 @@ function updateFloor(host){
   el.classList.toggle('moving',!!moving[a.id]);
   el.classList.toggle('inroom',host.dataset.zoom===a.dept);
  });
+ resolveDots(host);
  renderRoomBar(host);
 }
 function fitPlan(){
@@ -2643,4 +2669,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 </body>
-</html>
+   </html>
