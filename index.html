@@ -1406,7 +1406,8 @@ function renderRoomBar(host){
  var bar=host.querySelector('.roombar');
  if(!id){if(bar)bar.remove();return}
  var d=dept(id);
- var ags=S.agents.filter(function(a){return a.dept===id});
+ var _dm=deskMap();
+ var ags=S.agents.filter(function(a){var m=_dm[a.id];return m?m.room===id:a.dept===id});
  var tks=S.tasks.filter(function(t){return t.dept===id&&t.status!=='done'});
  if(!bar){bar=document.createElement('div');bar.className='roombar';host.appendChild(bar)}
  bar.innerHTML='<b>'+d.icon+' '+esc(d.name)+'</b><span class="dmuted" style="font-size:11px">'+ags.length+' وكيل · '+tks.length+' مهمة</span>'+
