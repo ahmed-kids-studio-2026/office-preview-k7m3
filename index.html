@@ -616,8 +616,8 @@ button,input,select,textarea{font-family:inherit}
 .floor.imgmode .zone{transition:opacity .3s,border-color .2s,background .2s}
 .floor.imgmode.zoomed .zone{opacity:.10}
 .floor.imgmode.zoomed .zone.sel{opacity:1}
-.floor.imgmode.zoomed .agent-dot{opacity:.12}
-.floor.imgmode.zoomed .agent-dot.inroom{opacity:1;transform:translate(-50%,-50%) scale(var(--inv,.3))!important}
+.floor.imgmode.zoomed .agent-dot{display:none!important}
+.floor.imgmode.zoomed .agent-dot.inroom{display:block!important;opacity:1;transform:translate(-50%,-50%) scale(var(--inv,.3))!important}
 .roomback{position:absolute;top:8px;inset-inline-start:8px;z-index:14;display:none}
 .floor.imgmode.zoomed .roomback{display:inline-flex}
 .roombar{position:absolute;inset-inline:8px;top:44px;bottom:auto;z-index:13;display:none;align-items:center;gap:6px;flex-wrap:wrap;
@@ -2710,4 +2710,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 </script>
 </body>
-                                                    </html>
+                                 </html>
