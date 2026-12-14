@@ -1408,19 +1408,21 @@ function resolveDots(host){
  if(!host||!host.classList.contains('imgmode'))return;
  var els=[].slice.call(host.querySelectorAll('.agent-dot'));
  if(els.length<2)return;
- var hh=host.clientHeight; if(!hh)return;
+ var hh=host.clientHeight,hw=host.clientWidth;if(!hh||!hw)return;
  var boxes=els.map(function(e){var r=e.getBoundingClientRect();return {e:e,x:r.left,y:r.top,w:r.width,h:r.height}});
- for(var pass=0;pass<10;pass++){
+ for(var pass=0;pass<16;pass++){
   var moved=false;
-  for(var i=0;i<boxes.length;i++)for(var j=0;j<boxes.length;j++){
-   if(i===j)continue;
+  for(var i=0;i<boxes.length;i++)for(var j=i+1;j<boxes.length;j++){
    var a=boxes[i],b=boxes[j];
    if(a.x<b.x+b.w-3&&b.x<a.x+a.w-3&&a.y<b.y+b.h-3&&b.y<a.y+a.h-3){
-    var cur=parseFloat(b.e.style.getPropertyValue('--py'));if(isNaN(cur))cur=50;
-    var step=(b.h+5)/hh*100;
-    var next=cur+step;
-    if(next>96)next=Math.max(4,cur-step*1.5);
-    b.e.style.setProperty('--py',next.toFixed(2)+'%');
+    var py=parseFloat(b.e.style.getPropertyValue('--py'));if(isNaN(py))py=50;
+    var px=parseFloat(b.e.style.getPropertyValue('--px'));if(isNaN(px))px=50;
+    var sy=(b.h+6)/hh*100,sx=(b.w+6)/hw*100;
+    if(py+sy<=94){py+=sy;}
+    else if(px-sx>=4){px-=sx;}
+    else{py=Math.max(4,py-sy);}
+    b.e.style.setProperty('--py',py.toFixed(2)+'%');
+    b.e.style.setProperty('--px',px.toFixed(2)+'%');
     var r=b.e.getBoundingClientRect();b.x=r.left;b.y=r.top;b.w=r.width;b.h=r.height;
     moved=true;
    }
