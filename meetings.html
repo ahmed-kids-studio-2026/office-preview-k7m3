@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>اجتماعات شركة أحمد للإنتاج</title>
+<style>
+  :root{
+    --bg:#0a0f1a; --panel:#101a2b; --panel2:#152238; --line:rgba(255,255,255,.09);
+    --ink:#eaf1fb; --mut:#8fa6c4; --acc:#38bdf8; --acc2:#a78bfa; --ok:#34d399; --warn:#fbbf24; --err:#f87171;
+    --r:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#14263f 0%,var(--bg) 55%) fixed;color:var(--ink);
+       font-family:"Noto Kufi Arabic","Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.7}
+  a{color:inherit}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 14px 110px}
+  header.top{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:6px 0 14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800}
+  .logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;color:#06101c;font-weight:900}
+  .back{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:8px 12px;border-radius:999px;font-size:13px;text-decoration:none}
+  h1{font-size:22px;margin:6px 0 4px;line-height:1.45}
+  .meta{color:var(--mut);font-size:13px;display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:6px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:5px 11px;font-size:12.5px;color:#cfe0f4}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:14px}
+  .card h2{font-size:15px;margin:0 0 12px;color:#dbe9f8;display:flex;align-items:center;gap:8px}
+  .card h2 .n{width:22px;height:22px;border-radius:7px;background:rgba(56,189,248,.15);color:var(--acc);display:grid;place-items:center;font-size:12px;font-weight:800}
+  .round{font-size:12px;color:var(--mut);margin:14px 0 8px;letter-spacing:.02em}
+  .turn{display:flex;gap:10px;padding:10px 0;border-top:1px dashed rgba(255,255,255,.07)}
+  .turn:first-of-type{border-top:0}
+  .av{width:34px;height:34px;border-radius:11px;flex:0 0 34px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#06101c;background:linear-gradient(135deg,#7dd3fc,#a78bfa)}
+  .who{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .who b{font-size:13.5px}
+  .who time{font-size:11.5px;color:var(--mut);direction:ltr;unicode-bidi:isolate}
+  .say{font-size:14.5px;color:#e3edf9;margin-top:3px;white-space:pre-wrap}
+  ol.dec{margin:0;padding-inline-start:20px}
+  ol.dec li{margin:7px 0;font-size:14.5px}
+  .step{border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:rgba(255,255,255,.02)}
+  .step .h{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+  .step .h b{color:var(--ink);font-size:14px}
+  .step .out{margin-top:8px;font-size:14px;color:#dbe7f5;white-space:pre-wrap;border-top:1px dashed rgba(255,255,255,.08);padding-top:8px}
+  .step .out .err{color:var(--err)}
+  .badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;border:1px solid transparent}
+  .b-draft{background:rgba(251,191,36,.14);color:#fcd34d;border-color:rgba(251,191,36,.35)}
+  .b-approved{background:rgba(56,189,248,.14);color:#7dd3fc;border-color:rgba(56,189,248,.35)}
+  .b-running{background:rgba(167,139,250,.16);color:#c4b5fd;border-color:rgba(167,139,250,.35)}
+  .b-executed{background:rgba(52,211,153,.15);color:#6ee7b7;border-color:rgba(52,211,153,.35)}
+  .b-rejected{background:rgba(248,113,113,.15);color:#fca5a5;border-color:rgba(248,113,113,.35)}
+  .bar{position:fixed;inset-inline:0;bottom:0;background:rgba(8,13,22,.94);border-top:1px solid var(--line);backdrop-filter:blur(10px);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+  .bar .in{max-width:860px;margin:0 auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .bar .note{font-size:12.5px;color:var(--mut);flex:1 1 100%}
+  button{font-family:inherit;font-size:14.5px;font-weight:800;border-radius:12px;border:1px solid transparent;padding:12px 16px;cursor:pointer}
+  .primary{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#06101c;flex:1}
+  .ghost{background:transparent;border-color:var(--line);color:#cbd8e8}
+  button:disabled{opacity:.55;cursor:default}
+  .mcard{display:block;text-decoration:none;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px;background:linear-gradient(180deg,var(--panel),var(--panel2))}
+  .mcard b{font-size:15px}
+  .mcard .sub{color:var(--mut);font-size:12.5px;margin-top:6px;display:flex;gap:12px;flex-wrap:wrap}
+  .empty{color:var(--mut);text-align:center;padding:40px 10px}
+  .toast{position:fixed;inset-block-end:86px;inset-inline:0;text-align:center;font-size:13px;color:var(--mut)}
+  @media(min-width:760px){h1{font-size:26px}.wrap{padding-top:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="logo">أ</span> <span>شركة أحمد للإنتاج</span></div>
+    <a class="back" href="./index.html">اللوحة ↗</a>
+  </header>
+  <div id="app"><div class="empty">جاري التحميل…</div></div>
+</div>
+<div class="bar" id="bar" hidden><div class="in" id="barin"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+var API = 'https://office-agents.ahmed-y-mtcit.workers.dev';
+var TZ = 'Asia/Muscat';
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function dt(ms){ if(!ms) return ''; try{ return new Date(ms).toLocaleString('ar-EG',{timeZone:TZ,dateStyle:'medium',timeStyle:'short'}); }catch(e){ return new Date(ms).toLocaleString(); } }
+function hm(ms){ if(!ms) return ''; try{ return new Date(ms).toLocaleTimeString('ar-EG',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
+function initials(name){ return (String(name||'?').trim().split(/\s+/)[0]||'?').slice(0,2); }
+var STATUS={draft:['b-draft','مسودة — مستنية موافقتك'],approved:['b-approved','معتمد — لسه ما اتنفذش'],running:['b-running','جاري التنفيذ'],executed:['b-executed','اتنفذ'],rejected:['b-rejected','مرفوض']};
+function badge(st){ var x=STATUS[st]||['b-draft',st||'—']; return '<span class="badge '+x[0]+'">'+esc(x[1])+'</span>'; }
+function q(name){ var m=new RegExp('[?&]'+name+'=([^&]*)').exec(location.search); return m?decodeURIComponent(m[1]):''; }
+function toast(t){ var el=document.getElementById('toast'); el.textContent=t||''; if(t) setTimeout(function(){ if(el.textContent===t) el.textContent=''; },4000); }
+function get(url){ return fetch(url,{cache:'no-store'}).then(function(r){ return r.json(); }); }
+function post(url,body){ return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+
+var CUR=null, BUSY=false;
+
+function renderList(){
+  return get(API+'/meetings').then(function(d){
+    var ms=(d&&d.meetings)||[];
+    if(!ms.length) return '<div class="empty">مفيش اجتماعات مسجلة لسه.<br><a class="back" style="display:inline-block;margin-top:12px" href="./index.html">ارجع للوحة</a></div>';
+    return '<h1>الاجتماعات</h1><div class="meta"><span>'+ms.length+' اجتماع مسجل · البيانات من قاعدة بيانات الـWorker مش من محاكاة</span></div>'+
+      ms.map(function(m){
+        return '<a class="mcard" href="?id='+encodeURIComponent(m.id)+'"><b>'+esc(m.topic||'اجتماع')+'</b><div class="sub">'+
+          '<span>'+esc(dt(m.ts))+'</span><span>'+badge(m.status)+'</span><span>'+m.turns+' مداخلة</span><span>'+m.decisions+' قرار</span><span>تنفيذ '+m.done+'/'+m.steps+'</span></div></a>';
+      }).join('');
+  });
+}
+
+function renderMeeting(m){
+  var turns=(m.transcript||[]).map(function(t){
+    return {r:t.round||1, h:'<div class="turn"><div class="av">'+esc(initials(t.name))+'</div><div style="flex:1"><div class="who"><b>'+esc(t.name||'')+'</b><time>'+esc(hm(t.ts))+'</time></div><div class="say">'+esc(t.text||'')+'</div></div></div>'};
+  });
+  var byRound={}, order=[];
+  turns.forEach(function(t){ if(!byRound[t.r]){byRound[t.r]=[];order.push(t.r);} byRound[t.r].push(t.h); });
+  var convo=order.map(function(r){ return '<div class="round">الجولة '+r+'</div>'+byRound[r].join(''); }).join('');
+  var dec=(m.decisions||[]).map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('') || '<li style="color:#8fa6c4">مفيش قرارات مسجلة.</li>';
+  var res={}; (m.results||[]).forEach(function(r){ res[r.n]=r; });
+  var steps=(m.plan||[]).map(function(p){
+    var r=res[p.n];
+    return '<div class="step"><div class="h"><span class="chip">خطوة '+p.n+'</span><b>'+esc(p.step||'')+'</b>'+(p.owner?'<span>· '+esc(p.owner)+'</span>':'')+
+      (r?' <span class="badge b-executed">اتنفذت '+esc(hm(r.ts))+'</span>':'')+'</div>'+
+      (r?'<div class="out">'+esc(r.reply||'')+(r.commit?'<br><a href="'+esc(r.commit)+'" target="_blank" rel="noopener" style="color:#7dd3fc">الملف اللي اتكتب ↗</a>':'')+'</div>':'')+
+      '</div>';
+  }).join('') || '<div style="color:#8fa6c4">مفيش خطة مسجلة.</div>';
+
+  var head='<h1>'+esc(m.topic||'اجتماع')+'</h1><div class="meta"><span>'+esc(dt(m.ts))+'</span>'+(m.when_at?'<span>موعد مقترح: '+esc(m.when_at)+'</span>':'')+'<span>'+badge(m.status)+'</span></div>'+
+    '<div class="chips">'+(m.participants||[]).map(function(p){ return '<span class="chip">'+esc(p.name||p.id)+'</span>'; }).join('')+'</div>';
+
+  return head+
+    '<div class="card"><h2><span class="n">١</span> المحادثة كاملة</h2>'+convo+'</div>'+
+    '<div class="card"><h2><span class="n">٢</span> القرارات</h2><ol class="dec">'+dec+'</ol></div>'+
+    '<div class="card"><h2><span class="n">٣</span> خطة التنفيذ</h2>'+steps+'</div>'+
+    '<div class="card" style="background:transparent;border-style:dashed"><div style="font-size:13px;color:#8fa6c4">مفيش تنفيذ قبل موافقتك. الموافقة بتسجّل الاجتماع كمعتمد، وبعدها كل خطوة بتتنفذ بالترتيب ونتيجتها بتظهر هنا.</div></div>';
+}
+
+function bar(m){
+  var el=document.getElementById('bar'), inn=document.getElementById('barin');
+  if(!m){ el.hidden=true; return; }
+  el.hidden=false;
+  var pend=(m.plan||[]).length-(m.results||[]).length;
+  if(m.status==='draft'){
+    inn.innerHTML='<div class="note">الخطة دي مستنية موافقتك قبل التنفيذ ('+(m.plan||[]).length+' خطوات).</div>'+
+      '<button class="ghost" id="rej">مش موافق</button><button class="primary" id="ok">موافق على الخطة</button>';
+    document.getElementById('ok').onclick=approve;
+    document.getElementById('rej').onclick=reject;
+  } else if(m.status==='approved' || (m.status==='running' && pend>0)){
+    inn.innerHTML='<div class="note">معتمد. باقي '+pend+' خطوة.</div><button class="primary" id="run">ابدأ التنفيذ</button>';
+    document.getElementById('run').onclick=runAll;
+  } else if(m.status==='running'){
+    inn.innerHTML='<div class="note">جاري التنفيذ…</div>';
+  } else if(m.status==='executed'){
+    inn.innerHTML='<div class="note">اتنفذت كل الخطوات ('+(m.results||[]).length+'/'+(m.plan||[]).length+').</div><a class="back" href="./index.html">اللوحة ↗</a>';
+  } else {
+    inn.innerHTML='<div class="note">الاجتماع مرفوض — مش هيتنفذ حاجة.</div><a class="back" href="?">كل الاجتماعات</a>';
+  }
+}
+
+function load(id){
+  if(!id){ return renderList().then(function(h){ document.getElementById('app').innerHTML=h; bar(null); }); }
+  return get(API+'/meeting?id='+encodeURIComponent(id)).then(function(m){
+    if(!m || m.error){ document.getElementById('app').innerHTML='<div class="empty">الاجتماع مش موجود.<br><a class="back" style="display:inline-block;margin-top:12px" href="?">كل الاجتماعات</a></div>'; bar(null); return; }
+    CUR=m; document.getElementById('app').innerHTML=renderMeeting(m); bar(m);
+  });
+}
+
+function approve(){
+  if(BUSY) return; BUSY=true; toast('بنعتمد الاجتماع…');
+  post(API+'/meeting/approve',{id:CUR.id}).then(function(r){
+    BUSY=false;
+    if(!r || !r.ok){ toast('الموافقة فشلت: '+((r&&r.error)||'خطأ')); return; }
+    toast('اتعتمد — بننفذ الخطوات');
+    return load(CUR.id).then(runAll);
+  }).catch(function(){ BUSY=false; toast('مشكلة شبكة، جرّب تاني'); });
+}
+
+function reject(){
+  if(BUSY) return; if(!confirm('متأكد إنك مش موافق؟ الاجتماع هيتقفل ومش هيتنفذ حاجة.')) return;
+  BUSY=true;
+  post(API+'/meeting/approve',{id:CUR.id,reject:true}).then(function(){ BUSY=false; load(CUR.id); });
+}
+
+function runAll(){
+  if(BUSY) return; BUSY=true;
+  var steps=(CUR.plan||[]).slice(), i=0;
+  var done={}; (CUR.results||[]).forEach(function(r){ done[r.n]=1; });
+  function next(){
+    while(i<steps.length && done[steps[i].n]) i++;
+    if(i>=steps.length){ BUSY=false; toast('خلص التنفيذ'); load(CUR.id); return; }
+    var st=steps[i];
+    toast('بننفذ خطوة '+st.n+': '+(st.owner||''));
+    post(API+'/meeting/step',{id:CUR.id,n:st.n}).then(function(r){
+      if(!r || r.error){ BUSY=false; toast('خطوة '+st.n+' فشلت: '+(r&&r.error||'خطأ')); load(CUR.id); return; }
+      i++; load(CUR.id).then(next);
+    }).catch(function(){ BUSY=false; toast('مشكلة شبكة عند خطوة '+st.n); load(CUR.id); });
+  }
+  next();
+}
+
+load(q('id'));
+</script>
+</body>
+</html>
