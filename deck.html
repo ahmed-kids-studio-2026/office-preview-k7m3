@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شركة أحمد للإنتاج — عرض تعريفي</title>
+<style>
+  :root{
+    --bg:#0b1220; --bg2:#0f1a2c; --card:#121e31; --line:#22344c;
+    --ink:#eaf1fb; --muted:#93a7c0; --acc:#ff7a59; --acc2:#ffb26b;
+    --ok:#3ddc97; --warn:#ffc857; --paper:#f7f4ee;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI","Noto Kufi Arabic",system-ui,-apple-system,sans-serif}
+  .deck{display:flex;flex-direction:column;gap:22px;padding:22px;max-width:1180px;margin:0 auto}
+  .slide{background:linear-gradient(160deg,var(--bg2),#0a1120);border:1px solid var(--line);
+    border-radius:22px;padding:34px 34px 30px;position:relative;overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .slide:before{content:"";position:absolute;inset-block-start:-40%;inset-inline-end:-10%;
+    width:52%;height:180%;background:radial-gradient(circle,rgba(255,122,89,.16),transparent 62%);pointer-events:none}
+  .num{position:absolute;inset-block-start:22px;inset-inline-start:26px;font-size:12px;letter-spacing:.16em;
+    color:var(--muted);font-weight:700}
+  h1{font-size:clamp(30px,4.6vw,54px);line-height:1.15;margin:0 0 14px;font-weight:800;letter-spacing:-.5px}
+  h2{font-size:clamp(22px,2.6vw,32px);margin:0 0 8px;font-weight:800}
+  p{line-height:1.85;color:#cddcee;font-size:clamp(14px,1.5vw,17px);margin:0 0 12px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;
+    color:var(--acc);background:rgba(255,122,89,.12);border:1px solid rgba(255,122,89,.35);
+    padding:7px 14px;border-radius:999px;margin-bottom:18px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+  .grid{display:grid;gap:14px;margin-top:18px}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+  .stat b{display:block;font-size:clamp(26px,3.4vw,40px);line-height:1;color:#fff;margin-bottom:8px}
+  .stat span{font-size:13px;color:var(--muted)}
+  .dept{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .dept h3{margin:0 0 6px;font-size:16px;font-weight:800}
+  .dept small{color:var(--muted);font-size:12.5px;line-height:1.7;display:block}
+  .badge{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;margin-top:10px}
+  .b-ok{background:rgba(61,220,151,.14);color:var(--ok);border:1px solid rgba(61,220,151,.35)}
+  .b-warn{background:rgba(255,200,87,.14);color:var(--warn);border:1px solid rgba(255,200,87,.35)}
+  .b-mut{background:rgba(147,167,192,.12);color:var(--muted);border:1px solid rgba(147,167,192,.28)}
+  ul{margin:10px 0 0;padding-inline-start:20px;color:#cddcee;line-height:1.95;font-size:clamp(14px,1.5vw,16.5px)}
+  li{margin-bottom:6px}
+  .flow{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .step{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .step i{font-style:normal;font-size:11px;color:var(--acc);font-weight:800;letter-spacing:.1em}
+  .step b{display:block;margin:6px 0 4px;font-size:14.5px}
+  .step small{color:var(--muted);font-size:12px}
+  .cover{min-height:min(78vh,640px);display:flex;flex-direction:column;justify-content:center}
+  .cover .brand{display:flex;align-items:center;gap:14px;margin-bottom:26px}
+  .logo{width:54px;height:54px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));
+    display:grid;place-items:center;font-weight:900;color:#2a1408;font-size:20px}
+  .cover .meta{color:var(--muted);font-size:14px;margin-top:22px}
+  .quote{border-inline-start:3px solid var(--acc);padding-inline-start:16px;color:#dbe7f5;font-size:clamp(15px,1.7vw,19px);line-height:1.8;margin:16px 0 0}
+  .foot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
+  @media (max-width:760px){
+    .deck{padding:12px;gap:14px}
+    .slide{padding:22px 18px;border-radius:18px}
+    .g3,.g2{grid-template-columns:1fr}
+    .num{inset-block-start:14px;inset-inline-start:16px;font-size:11px}
+    .cover{min-height:auto}
+  }
+</style>
+</head>
+<body>
+<main class="deck">
+
+  <section class="slide cover">
+    <div class="num">01 / 09</div>
+    <div class="brand"><div class="logo">أ</div><div><b style="font-size:17px">شركة أحمد للإنتاج</b><br><small style="color:var(--muted);font-size:12.5px">فريق وكلاء ذكاء اصطناعي — تقرير الحالة</small></div></div>
+    <h1>شركة تشتغل فعلًا،<br>مش عرض تقديمي عن شركة.</h1>
+    <p>25 وكيل موزعين على 6 أقسام، كل واحد له دور مكتوب وشات خاص. الفرق بين اللي بينفذ واللي لسه بيتعلم مكتوب بصراحة — من غير تجميل.</p>
+    <div class="quote">«يلا عاوز أشوف أحلى شغل» — أحمد، 15 ديسمبر 2026</div>
+    <div class="meta">تحديث: 15 ديسمبر 2026 · 12:00 ظهرًا (مسقط)</div>
+  </section>
+
+  <section class="slide">
+    <div class="num">02 / 09</div>
+    <span class="kicker"><span class="dot"></span>الأرقام أولًا</span>
+    <h2>الشركة في 4 أرقام</h2>
+    <div class="grid g3">
+      <div class="stat"><b>25</b><span>وكيل على الخريطة، كلهم في أقسامهم</span></div>
+      <div class="stat"><b>3</b><span>أقسام بتنفذ فعلًا بكود شغال</span></div>
+      <div class="stat"><b>6</b><span>خطوات أقصى لخطة المدير العام</span></div>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="stat"><b>0</b><span>وكيل بيقول إنه نفذ حاجة وهو منفذهاش</span></div>
+      <div class="stat"><b>300</b><span>طلب أقصى في اليوم — سقف محسوب على الكوتا المجانية</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="num">03 / 09</div>
+    <span class="kicker"><span class="dot"></span>الهيكل</span>
+    <h2>6 أقسام، 25 دور</h2>
+    <div class="grid g3">
+      <div class="dept"><h3>الاستوديو · 7</h3><small>كاتب، مخرج، صور مشاهد، مونتاج، صوت، أنيميشن، وكيل 3D</small><span class="badge b-ok">شغال بكود فعلي</span></div>
+      <div class="dept"><h3>التدقيق · 5</h3><small>شرعي، لغوي، تايتل، QA، الباحث</small><span class="badge b-ok">شغال بكود فعلي</span></div>
+      <div class="dept"><h3>البرمجة · 7</h3><small>CTO، باك، فرونت، أمن، مراجع كود، تيستنج، DBA</small><span class="badge b-ok">ينفذ commits حقيقية</span></div>
+      <div class="dept"><h3>الإدارة · 2</h3><small>المدير العام (يخطط ويوزّع)، HR (يقيّم)</small><span class="badge b-warn">دور إداري</span></div>
+      <div class="dept"><h3>التسويق · 2</h3><small>النشر والإعلام، المبيعات</small><span class="badge b-mut">على الورق</span></div>
+      <div class="dept"><h3>الحسابات · 2</h3><small>المشتريات، الحسابات</small><span class="badge b-mut">على الورق</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="num">04 / 09</div>
+    <span class="kicker"><span class="dot"></span>اللي بيشتغل فعلًا</span>
+    <h2>3 قدرات حقيقية، مش وعود</h2>
+    <ul>
+      <li><b>شات جوه الصفحة:</b> تكتب المشكلة، الوكيل بيرد بشخصيته. شغال على الموبايل والديسكتوب.</li>
+      <li><b>تنفيذ برمجي فعلي:</b> وكلاء البرمجة بيكتبوا ملفات ويعملوا commits على الريبو — الكود بيظهر في الشات نفسه.</li>
+      <li><b>تخطيط وتوزيع:</b> المدير العام بيحوّل التاسك لخطة مرقمة، كل خطوة لوكيل، والمخرج مكتوب.</li>
+    </ul>
+    <div class="quote">أي وكيل مش عنده أداة تنفيذ بيقول إنه مش قادر، ويرشّح اللي يقدر.</div>
+  </section>
+
+  <section class="slide">
+    <div class="num">05 / 09</div>
+    <span class="kicker"><span class="dot"></span>المسار</span>
+    <h2>إزاي التاسك بيمشي في الشركة</h2>
+    <div class="flow">
+      <div class="step"><i>خطوة 1</i><b>المدير العام</b><small>يقرأ التاسك ويعمل خطة مرقمة</small></div>
+      <div class="step"><i>خطوة 2</i><b>الباحث</b><small>يجمع المحتوى والمصادر</small></div>
+      <div class="step"><i>خطوة 3</i><b>مدقق المحتوى</b><small>يتأكد من المعلومة والأرقام والمصطلح</small></div>
+      <div class="step"><i>خطوة 4</i><b>المدقق اللغوي</b><small>املاء وتشكيل وسلامة الجملة</small></div>
+      <div class="step"><i>خطوة 5</i><b>التصميم والحركة</b><small>صور مشاهد، إخراج، أنيميشن</small></div>
+      <div class="step"><i>خطوة 6</i><b>التسليم</b><small>حاجة تتشاف: صفحة، صورة، أو ملف</small></div>
+    </div>
+    <p style="margin-top:18px">كل خطوة بتاخد ناتج اللي قبلها كمدخل، وأحمد بيشوف الخطة ويقدر يعدّل أي خطوة قبل ما تتنفذ.</p>
+  </section>
+
+  <section class="slide">
+    <div class="num">06 / 09</div>
+    <span class="kicker"><span class="dot"></span>بصراحة</span>
+    <h2>اللي لسه مش شغال</h2>
+    <ul>
+      <li><b>فيديو حقيقي:</b> الاستوديو بيخطط ويكتب سكربتات وبرومبتات، لكن توليد الفيديو محتاج كريدت مدفوع. المجاني بيكفي حوالي 5 مقاطع 8 ثواني في اليوم.</li>
+      <li><b>تشغيل واختبار الكود:</b> وكلاء البرمجة بيكتبوا الملفات، بس تشغيلها ونشرها مش تلقائي لسه.</li>
+      <li><b>4 أدوار إدارية وتجارية:</b> بترد وتقيّم، لكن مفيش عندها أدوات تنفيذ.</li>
+    </ul>
+    <div class="quote">مفيش وكيل مكتوب عليه «شغال» وهو مش شغال.</div>
+  </section>
+
+  <section class="slide">
+    <div class="num">07 / 09</div>
+    <span class="kicker"><span class="dot"></span>الأمان</span>
+    <h2>اللي بيحمي الشغل</h2>
+    <div class="grid g2">
+      <div class="stat"><b>مقصور</b><span>الطلبات مقبولة من صفحة اللوحة بس — أي مصدر تاني بيترفض</span></div>
+      <div class="stat"><b>مفتاح</b><span>التنفيذ على الريبو محمي بمفتاح داخلي مش موجود في الصفحة</span></div>
+      <div class="stat"><b>سقف</b><span>300 طلب يوميًا، 20 في الدقيقة لكل مستخدم، 60 عامة</span></div>
+      <div class="stat"><b>محدود</b><span>الردود محدودة الطول، ومفيش أي توكن أو مفتاح بيظهر في أي رد</span></div>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="num">08 / 09</div>
+    <span class="kicker"><span class="dot"></span>الجاي</span>
+    <h2>الخطوة اللي بعدها</h2>
+    <ul>
+      <li>أدوات حقيقية للمدير العام والنشر والمدققين — أولهم اللي أحمد بيستخدمه أكتر.</li>
+      <li>تسليم بصري لكل تاسك: صفحة معاينة أو صورة أو ملف، مش لينك ريبو.</li>
+      <li>ذاكرة محادثة محفوظة لكل مستخدم، والوكيل يبني على اللي فات.</li>
+      <li>ربط توليد الفيديو بكريدت مدفوع لما أحمد يوافق على الميزانية.</li>
+    </ul>
+  </section>
+
+  <section class="slide">
+    <div class="num">09 / 09</div>
+    <span class="kicker"><span class="dot"></span>الخلاصة</span>
+    <h1 style="font-size:clamp(26px,3.6vw,42px)">شركة صغيرة، شغالة،<br>وبتقول الحقيقة عن نفسها.</h1>
+    <p>25 وكيل، 3 قدرات تنفيذ حقيقية، خطة واضحة للباقي. مفيش وعد بفيديو مجاني، ومفيش ادعاء تنفيذ مش حاصل.</p>
+    <div class="foot"><span>شركة أحمد للإنتاج</span><span>لوحة المكتب: office-preview-k7m3</span></div>
+  </section>
+
+</main>
+</body>
+</html>
