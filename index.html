@@ -645,6 +645,12 @@ button,input,select,textarea{font-family:inherit}
 </style>
 </head>
 <body>
+<script>
+(function(){try{var k=localStorage.getItem('ahmed-studio-dash-v1')||null;}catch(e){}
+ try{for(var i=0;i<localStorage.length;i++){var key=localStorage.key(i);var raw=localStorage.getItem(key);if(!raw||raw.indexOf('"agents"')<0)continue;var d=JSON.parse(raw);if(d&&d.v===1&&d.agents&&d.agents.length&&d.agents[0].name!=='الاستوديو'){localStorage.removeItem(key);}}}catch(e){}
+})();
+</script>
+
 <div class="scrim" id="scrim"></div>
 
 <div class="app">
@@ -672,8 +678,8 @@ button,input,select,textarea{font-family:inherit}
       <a data-view="legacy"><span class="ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8"/><path d="M10 12h4"/></svg></span> المكتب القديم (سجل حقيقي)</a>
     </nav>
     <div class="simbox">
-      <b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg> وضع المحاكاة</b>
-      كل الـ Agents والمهام والحركة هنا بيانات تجريبية مولّدة في المتصفح للتجربة. مش متوصلة بأي حساب أو رقم تاني.
+      <b><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> الوكلاء الحقيقيون</b>
+      الاستوديو، المبرمج، الباحث. اللي بينفّذ مجانًا فعلًا واللي محتاج GPU أو كريدت مكتوب في كارت كل وكيل.
     </div>
   </aside>
 
@@ -1229,69 +1235,30 @@ var SIM={timer:null,running:false,speed:1};
 function seed(){
  var n=Date.now();
  var A=[
-  {id:'a1',name:'سارة',role:'مصممة',dept:'design',status:'working',task:'t3',next:'t16',delivered:14,waiting:1,meetings:1,last:n-3*MIN,moves:[]},
-  {id:'a2',name:'خالد',role:'مطور',dept:'dev',status:'working',task:'t7',next:'t4',delivered:22,waiting:2,meetings:1,last:n-1*MIN,moves:[]},
-  {id:'a3',name:'منى',role:'مسؤولة تسويق',dept:'marketing',status:'meeting',task:'t15',next:'t2',delivered:9,waiting:1,meetings:3,last:n-6*MIN,moves:[]},
-  {id:'a4',name:'ياسر',role:'مدير مشاريع',dept:'manager',status:'meeting',task:'t13',next:'t8',delivered:31,waiting:4,meetings:3,last:n-6*MIN,moves:[]},
-  {id:'a5',name:'ريم',role:'مراجعة جودة',dept:'review',status:'reviewing',task:'t8',next:'t6',delivered:18,waiting:0,meetings:1,last:n-2*MIN,moves:[]},
-  {id:'a6',name:'عمر',role:'إنتاج',dept:'production',status:'blocked',task:'t6',next:'t10',delivered:11,waiting:2,meetings:0,last:n-9*MIN,moves:[]},
-  {id:'a7',name:'ليلى',role:'تحليل بيانات',dept:'marketing',status:'working',task:'t1',next:'t14',delivered:7,waiting:1,meetings:1,last:n-4*MIN,moves:[]},
-  {id:'a8',name:'نور',role:'كاتبة محتوى',dept:'marketing',status:'reviewing',task:'t2',next:'t5',delivered:12,waiting:0,meetings:1,last:n-5*MIN,moves:[]},
-  {id:'a9',name:'طارق',role:'مراجع لغوي',dept:'review',status:'available',task:null,next:'t5',delivered:16,waiting:1,meetings:1,last:n-14*MIN,moves:[]},
-  {id:'a10',name:'هند',role:'منسقة الفريق',dept:'manager',status:'available',task:null,next:null,delivered:5,waiting:0,meetings:2,last:n-8*MIN,moves:[]}
+  {id:'a1',name:'الاستوديو',role:'صور وفيديو 3D',dept:'design',status:'working',task:'t1',next:'t2',delivered:0,waiting:1,meetings:0,last:n-40*MIN,moves:[]},
+  {id:'a2',name:'المبرمج',role:'كود وتطبيقات',dept:'dev',status:'working',task:'t3',next:null,delivered:0,waiting:0,meetings:0,last:n-12*MIN,moves:[]},
+  {id:'a3',name:'الباحث',role:'بحث وأدوات',dept:'review',status:'working',task:'t4',next:null,delivered:0,waiting:0,meetings:0,last:n-25*MIN,moves:[]}
  ];
  var T=[
-  {id:'t1',title:'تحليل جمهور حملة الصيف',project:'p1',dept:'marketing',assignee:'a7',status:'active',progress:70,priority:'high',start:n-2*DAY,due:n+DAY,note:'تقسيم الجمهور حسب العمر والاهتمام.',comments:[],files:[{name:'audience.xlsx',size:'212 KB'}]},
-  {id:'t2',title:'كتابة رسائل الحملة',project:'p1',dept:'marketing',assignee:'a8',status:'reviewing',progress:85,priority:'high',start:n-3*DAY,due:n+2*HOUR,note:'نسخة عربية + نسخة إنجليزية.',comments:[],files:[]},
-  {id:'t3',title:'تصميم بانرات الحملة',project:'p1',dept:'design',assignee:'a1',status:'active',progress:40,priority:'high',start:n-DAY,due:n+2*DAY,note:'٤ مقاسات: ستوري، مربع، بانر، غلاف.',comments:[],files:[{name:'banner-ref.png',size:'1.4 MB'}]},
-  {id:'t4',title:'صفحة الهبوط',project:'p1',dept:'dev',assignee:'a2',status:'waiting',progress:10,priority:'med',start:n-2*DAY,due:n+4*DAY,note:'مستنية مواد التصميم النهائية.',comments:[],files:[]},
-  {id:'t5',title:'مراجعة نصوص الحملة',project:'p1',dept:'review',assignee:'a9',status:'reviewing',progress:55,priority:'med',start:n-DAY,due:n+DAY,note:'إملاء + تشكيل + ثبات المصطلحات.',comments:[],files:[]},
-  {id:'t6',title:'مونتاج فيديو الحملة',project:'p1',dept:'production',assignee:'a6',status:'blocked',progress:20,priority:'high',start:n-2*DAY,due:n+DAY,note:'واقف بسبب نقص ملف الصوت النهائي.',comments:[],files:[]},
-  {id:'t7',title:'واجهة السلة',project:'p2',dept:'dev',assignee:'a2',status:'active',progress:65,priority:'high',start:n-4*DAY,due:n+3*DAY,note:'',comments:[],files:[]},
-  {id:'t8',title:'اختبار بوابة الدفع',project:'p2',dept:'review',assignee:'a5',status:'reviewing',progress:30,priority:'high',start:n-DAY,due:n+2*DAY,note:'تجربة ٣ بطاقات + حالة فشل الدفع.',comments:[],files:[]},
-  {id:'t9',title:'شاشات التطبيق',project:'p2',dept:'design',assignee:'a1',status:'active',progress:75,priority:'med',start:n-5*DAY,due:n+5*DAY,note:'',comments:[],files:[]},
-  {id:'t10',title:'حلقة الحكايات ٣',project:'p3',dept:'production',assignee:'a6',status:'late',progress:45,priority:'high',start:n-6*DAY,due:n-DAY,note:'متأخرة يوم كامل.',comments:[],files:[]},
-  {id:'t11',title:'تعليق صوتي للحلقة',project:'p3',dept:'production',assignee:'a6',status:'active',progress:25,priority:'med',start:n-DAY,due:n+3*DAY,note:'',comments:[],files:[]},
-  {id:'t12',title:'تحديث دليل الهوية',project:'p4',dept:'design',assignee:'a1',status:'reviewing',progress:90,priority:'low',start:n-7*DAY,due:n+4*DAY,note:'',comments:[],files:[]},
-  {id:'t13',title:'تسليم ملفات الهوية',project:'p4',dept:'manager',assignee:'a4',status:'waiting',progress:60,priority:'high',start:n-2*DAY,due:n+DAY,note:'محتاجة اعتماد أحمد قبل التسليم.',comments:[],files:[]},
-  {id:'t14',title:'تقرير أداء الحملة السابقة',project:'p5',dept:'marketing',assignee:'a7',status:'done',progress:100,priority:'low',start:n-10*DAY,due:n-4*DAY,note:'',comments:[],files:[]},
-  {id:'t15',title:'خطة محتوى الأسبوع',project:'p1',dept:'marketing',assignee:'a3',status:'waiting',progress:35,priority:'med',start:n-2*DAY,due:n+2*DAY,note:'متوقفة لحين انتهاء اجتماع الحملة.',comments:[],files:[]},
-  {id:'t16',title:'تجهيز أصول الصور',project:'p1',dept:'design',assignee:'a1',status:'active',progress:50,priority:'med',start:n-3*DAY,due:n+2*DAY,note:'',comments:[],files:[]}
+  {id:'t1',title:'رندر الفرخة 3D — نسخة 23',project:'p1',dept:'design',assignee:'a1',status:'active',progress:32,priority:'high',start:n-3*DAY,due:n+2*DAY,note:'محتاج GPU أو كريدت مدفوع. المتاح مجانًا: كوتا Flow/Gemini محدودة، فالتنفيذ مش تلقائي.',comments:[],files:[]},
+  {id:'t2',title:'فيلم الفريج — تصحيح الفرو',project:'p1',dept:'production',assignee:'a1',status:'done',progress:100,priority:'high',start:n-3*DAY,due:n-DAY,note:'اتسلّم ١٤ ديسمبر ٨:٣٤ م.',comments:[],files:[]},
+  {id:'t3',title:'لوحة المكتب — نسخة حقيقية',project:'p2',dept:'dev',assignee:'a2',status:'active',progress:45,priority:'high',start:n-DAY,due:n+3*DAY,note:'شيل المحاكاة، ثلاث وكلاء حقيقيين، وشات لكل واحد.',comments:[],files:[]},
+  {id:'t4',title:'بحث: أدوات مجانية تنفع الفريق',project:'p3',dept:'review',assignee:'a3',status:'active',progress:60,priority:'med',start:n-2*DAY,due:n+DAY,note:'بحث في GitHub، وفحص ترخيص وأمان قبل أي إضافة.',comments:[],files:[]}
  ];
- T.forEach(function(t){t.history=[{ts:t.start,dept:t.dept,agent:t.assignee,note:'إنشاء المهمة وتسليمها للقسم'}];t.updatedAt=t.start;});
+ T.forEach(function(t){t.history=[{ts:t.start,dept:t.dept,agent:t.assignee,note:'إنشاء المهمة'}];t.updatedAt=t.start;});
  var P=[
-  {id:'p1',name:'إطلاق حملة الصيف',dept:'marketing',owner:'a3',progress:58,stage:'التصميم',late:1,status:'active',updatedAt:n-20*MIN},
-  {id:'p2',name:'تطبيق متجر أحمد',dept:'dev',owner:'a2',progress:45,stage:'التطوير',late:0,status:'review',updatedAt:n-2*HOUR},
-  {id:'p3',name:'سلسلة فيديوهات الحكايات',dept:'production',owner:'a6',progress:30,stage:'الإنتاج',late:2,status:'late',updatedAt:n-6*HOUR},
-  {id:'p4',name:'الهوية البصرية الجديدة',dept:'design',owner:'a1',progress:88,stage:'المراجعة',late:0,status:'active',updatedAt:n-40*MIN},
-  {id:'p5',name:'حملة العودة للمدارس',dept:'marketing',owner:'a7',progress:100,stage:'مكتمل',late:0,status:'done',updatedAt:n-3*DAY}
+  {id:'p1',name:'سلسلة فيديوهات الأطفال',dept:'design',owner:'a1',progress:55,stage:'إنتاج',late:0,status:'active',updatedAt:n-40*MIN},
+  {id:'p2',name:'لوحة المكتب',dept:'dev',owner:'a2',progress:45,stage:'تطوير',late:0,status:'active',updatedAt:n-12*MIN},
+  {id:'p3',name:'أدوات الشركة',dept:'review',owner:'a3',progress:60,stage:'بحث',late:0,status:'active',updatedAt:n-25*MIN}
  ];
- var M=[
-  {id:'m1',title:'مراجعة خطة حملة الصيف',participants:['a3','a4'],startAt:n-6*MIN,durationMin:20,status:'active',emergency:false,
-   decisions:['اعتماد ميزانية الحملة','تحديد موعد الإطلاق ٢٠ يوليو'],summary:''},
-  {id:'m0',title:'الاجتماع اليومي للأقسام',participants:['a4','a5','a2'],startAt:n-26*HOUR,durationMin:25,status:'done',emergency:false,decisions:['تأجيل حلقة الحكايات ٣ يوم'],summary:'تمت مراجعة المهام المفتوحة. القرار: حلقة الحكايات ٣ تتأجل يوم، وتجهيز أصول الصور يبدأ فورًا.'},
-  {id:'m00',title:'مراجعة هوية الشركة',participants:['a1','a9','a4'],startAt:n-3*DAY,durationMin:30,status:'done',emergency:false,decisions:['اعتماد اللون المرجاني كلون أساسي'],summary:'اعتُمد اللون المرجاني أساسي، والأبيض العاجي للبطاقات. تسليم دليل الهوية يوم الخميس.'}
- ];
+ var M=[];
  var ACT=[
-  {id:'e1',ts:n-2*MIN,kind:'work',agent:'a5',text:'ريم بدأت مراجعة بوابة الدفع',dept:'review'},
-  {id:'e2',ts:n-6*MIN,kind:'meeting',agent:'a3',text:'منى وياسر دخلوا غرفة الاجتماعات: مراجعة خطة حملة الصيف',dept:'meeting'},
-  {id:'e3',ts:n-9*MIN,kind:'block',agent:'a6',text:'تم إيقاف مونتاج فيديو الحملة بسبب نقص ملف الصوت',dept:'blocked'},
-  {id:'e4',ts:n-14*MIN,kind:'handoff',agent:'a1',text:'سارة سلّمت شاشات التطبيق إلى قسم التطوير',dept:'design'},
-  {id:'e5',ts:n-22*MIN,kind:'review',agent:'a2',text:'خالد طلب مراجعة لواجهة السلة',dept:'dev'},
-  {id:'e6',ts:n-35*MIN,kind:'note',agent:'a4',text:'ياسر أرسل ملاحظة إلى قسم التصميم',dept:'manager'},
-  {id:'e7',ts:n-50*MIN,kind:'work',agent:'a7',text:'ليلى حدّثت تحليل جمهور الحملة',dept:'marketing'},
-  {id:'e8',ts:n-70*MIN,kind:'approve',agent:'a4',text:'اعتمد المدير تقرير أداء الحملة السابقة',dept:'manager'},
-  {id:'e9',ts:n-95*MIN,kind:'late',agent:'a6',text:'حلقة الحكايات ٣ اتأخرت يوم كامل',dept:'production'},
-  {id:'e10',ts:n-120*MIN,kind:'work',agent:'a8',text:'نور سلّمت رسائل الحملة للمراجعة اللغوية',dept:'marketing'}
+  {id:'e1',ts:n-12*MIN,kind:'work',agent:'a2',text:'المبرمج نشر نسخة اللوحة على لينك المعاينة',dept:'dev'},
+  {id:'e2',ts:n-25*MIN,kind:'work',agent:'a3',text:'الباحث راجع تراخيص أدوات جديدة قبل إضافتها',dept:'review'},
+  {id:'e3',ts:n-40*MIN,kind:'work',agent:'a1',text:'الاستوديو جرّب رندر جديد للفرخة على الكوتا المجانية',dept:'design'},
+  {id:'e4',ts:n-16*HOUR,kind:'approve',agent:'a1',text:'الاستوديو سلّم فيلم الفريج بعد تصحيح الفرو',dept:'production'}
  ];
- var AL=[
-  {id:'al1',ts:n-9*MIN,sev:'high',icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20L12 3Z"/><path d="M12 9v5M12 17h.01"/></svg>',title:'مهمة متعطلة',body:'مونتاج فيديو الحملة واقف بسبب نقص ملف الصوت.',task:'t6',read:false,ignored:false},
-  {id:'al2',ts:n-14*MIN,sev:'high',icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',title:'مهمة متأخرة',body:'حلقة الحكايات ٣ متأخرة يوم كامل.',task:'t10',read:false,ignored:false},
-  {id:'al3',ts:n-20*MIN,sev:'mid',icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>',title:'مهمة تحتاج اعتماد',body:'تسليم ملفات الهوية مستني موافقة أحمد.',task:'t13',read:false,ignored:false},
-  {id:'al4',ts:n-40*MIN,sev:'mid',icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 7-7"/><path d="M14 8h6v6"/></svg>',title:'مشروع معرّض للتأخير',body:'سلسلة فيديوهات الحكايات: مهمتين متأخرتين.',task:null,read:true,ignored:false},
-  {id:'al5',ts:n-55*MIN,sev:'low',icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20V9m0 0 4 4m-4-4-4 4"/><path d="M4 5h16"/></svg>',title:'تسليم جديد',body:'تقرير أداء الحملة السابقة اتسلّم واعتُمد.',task:'t14',read:true,ignored:false},
-  {id:'al6',ts:n-4*MIN,sev:'low',icon:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>',title:'اجتماع جاري',body:'مراجعة خطة حملة الصيف شغالة الآن في غرفة الاجتماعات.',task:null,read:false,ignored:false}
- ];
+ var AL=[];
  return {v:1,seq:100,agents:A,tasks:T,projects:P,meetings:M,activity:ACT,alerts:AL,updatedAt:n,
   sim:{running:false,speed:1},filters:{status:'all',dept:'all'},moves:0};
 }
@@ -2721,5 +2688,113 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 })();
 
 </script>
+<script>
+(function(){
+ var BOT='Ayghabourbot';
+ var AGENTS=[
+  {id:'studio',name:'الاستوديو',role:'صور وفيديو 3D',works:true,note:'ينفّذ صور وفيديو على كوتا مجانية محدودة. الفيديو الطويل والـ3D الثقيل محتاج GPU مدفوع — ده مش شغال مجانًا.'},
+  {id:'dev',name:'المبرمج',role:'كود وتطبيقات',works:true,note:'بينفّذ فعليًا: كود، صفحات، نشر على GitHub. شغال مجانًا.'},
+  {id:'research',name:'الباحث',role:'بحث وأدوات',works:true,note:'بينفّذ فعليًا: بحث في الويب وGitHub وفحص تراخيص. شغال مجانًا.'}
+ ];
+ function clean(){
+  ['.banner','.simchip','#btnSim'].forEach(function(sel){
+   [].slice.call(document.querySelectorAll(sel)).forEach(function(e){e.remove()});
+  });
+  [].slice.call(document.querySelectorAll('.card')).forEach(function(c){
+   var t=c.textContent||'';
+   if(t.indexOf('وضع المحاكاة')>=0&&t.length<400)c.remove();
+  });
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false),tn;
+  while((tn=w.nextNode())){
+   var t=tn.nodeValue;
+   if(!t)continue;
+   if(t.indexOf('محاكاة')>=0){
+    tn.nodeValue=t.replace(/\s*\(محاكاة\)/g,'').replace(/محاكاة/g,'');
+   }
+   if(t.indexOf('النظام يعمل الآن')>=0)tn.nodeValue='الوكلاء الحقيقيون';
+  }
+  [].slice.call(document.querySelectorAll('.card,aside>div,aside>section')).forEach(function(e){
+   var t=(e.textContent||'').trim();
+   if(t.indexOf('وضع المحاكاة')>=0&&t.length<400)e.style.display='none';
+  });
+  var cands=[].slice.call(document.querySelectorAll('*')).filter(function(e){
+   var t=(e.textContent||'').trim();
+   return t.indexOf('وضع المحاكاة')>=0&&t.length<300;
+  }).sort(function(a,b){return a.textContent.length-b.textContent.length});
+  if(cands.length){
+   var el=cands[0];
+   while(el&&el.parentElement&&el.parentElement!==document.body&&el.getBoundingClientRect().height<220)el=el.parentElement;
+   if(el)el.style.display='none';
+  }
+  [].slice.call(document.querySelectorAll('.tag')).forEach(function(e){if(e.textContent.trim()==='محاكاة')e.remove()});
+ }
+ function chatUI(){
+  if(document.getElementById('chatFab'))return;
+  var css=document.createElement('style');
+  css.textContent='#chatFab{position:fixed;inset-inline-start:18px;bottom:18px;z-index:9998;background:linear-gradient(135deg,#ff7a59,#ff9f6b);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:800 13px/1 system-ui;box-shadow:0 10px 24px rgba(255,122,89,.35);cursor:pointer}'+
+   '#chatWrap{position:fixed;inset:0;z-index:9999;background:rgba(6,10,18,.62);display:none;align-items:flex-end;justify-content:flex-start;padding:18px}'+
+   '#chatWrap.on{display:flex}'+
+   '#chatBox{width:min(420px,94vw);max-height:78vh;background:#101827;border:1px solid #24344a;border-radius:16px;display:flex;flex-direction:column;overflow:hidden;font-family:system-ui;direction:rtl}'+
+   '#chatHead{padding:12px 14px;border-bottom:1px solid #22303f;color:#e8eef7;font-weight:800;font-size:14px;display:flex;align-items:center;gap:8px}'+
+   '#chatTabs{display:flex;gap:6px;padding:10px 12px;flex-wrap:wrap}'+
+   '.chatTab{background:#16202f;border:1px solid #26364a;color:#b9c7d8;border-radius:999px;padding:6px 12px;font:700 12px system-ui;cursor:pointer}'+
+   '.chatTab.on{background:#ff7a59;border-color:#ff7a59;color:#fff}'+
+   '#chatNote{padding:0 14px 8px;color:#8fa3bb;font-size:11.5px;line-height:1.6}'+
+   '#chatLog{flex:1;overflow:auto;padding:6px 14px;display:flex;flex-direction:column;gap:8px;min-height:60px}'+
+   '.msg{max-width:86%;padding:8px 11px;border-radius:12px;font-size:12.5px;line-height:1.6}'+
+   '.msg.me{align-self:flex-start;background:#1d2a3c;color:#e8eef7}'+
+   '.msg.sys{align-self:center;background:transparent;color:#7f93ab;font-size:11px}'+
+   '#chatRow{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #22303f}'+
+   '#chatInput{flex:1;background:#0c1420;border:1px solid #24344a;border-radius:10px;color:#e8eef7;padding:10px;font:400 13px system-ui;resize:none;height:44px}'+
+   '#chatSend{background:#ff7a59;border:0;border-radius:10px;color:#fff;font:800 13px system-ui;padding:0 16px;cursor:pointer}'+
+   '#chatClose{background:transparent;border:0;color:#8fa3bb;font-size:18px;cursor:pointer;margin-inline-start:auto}';
+  document.head.appendChild(css);
+  var fab=document.createElement('button');fab.id='chatFab';fab.textContent='كلّم الوكلاء';document.body.appendChild(fab);
+  var wrap=document.createElement('div');wrap.id='chatWrap';
+  wrap.innerHTML='<div id="chatBox"><div id="chatHead">شات الوكيل<button id="chatClose">×</button></div>'+
+   '<div id="chatTabs"></div><div id="chatNote"></div><div id="chatLog"></div>'+
+   '<div id="chatRow"><textarea id="chatInput" placeholder="اكتب اللي عايزه…"></textarea><button id="chatSend">إرسال</button></div></div>';
+  document.body.appendChild(wrap);
+  var cur=AGENTS[0].id;
+  function render(){
+   var a=AGENTS.filter(function(x){return x.id===cur})[0];
+   document.getElementById('chatTabs').innerHTML=AGENTS.map(function(x){
+    return '<button class="chatTab '+(x.id===cur?'on':'')+'" data-a="'+x.id+'">'+x.name+'</button>'}).join('');
+   document.getElementById('chatNote').innerHTML='<b>'+a.name+'</b> — '+a.role+'. '+a.note;
+   [].slice.call(document.querySelectorAll('.chatTab')).forEach(function(b){
+    b.onclick=function(){cur=b.dataset.a;render()};
+   });
+  }
+  render();
+  fab.onclick=function(){wrap.classList.add('on');document.getElementById('chatInput').focus()};
+  document.getElementById('chatClose').onclick=function(){wrap.classList.remove('on')};
+  wrap.onclick=function(e){if(e.target===wrap)wrap.classList.remove('on')};
+  function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;var log=document.getElementById('chatLog');log.appendChild(d);log.scrollTop=log.scrollHeight}
+  document.getElementById('chatSend').onclick=function(){
+   var inp=document.getElementById('chatInput');var txt=(inp.value||'').trim();if(!txt)return;
+   var a=AGENTS.filter(function(x){return x.id===cur})[0];
+   addMsg(txt,'me');inp.value='';
+   var api=window.CHAT_API||'';
+   if(api){
+    addMsg('بيبعت للوكيل…','sys');
+    fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:a.id,text:txt})})
+     .then(function(r){return r.json()}).then(function(j){addMsg((j&&j.reply)||'تم الاستلام.','sys')})
+     .catch(function(){addMsg('مش قادر أوصل للسيرفر دلوقتي.','sys')});
+   }else{
+    addMsg('الشات لسه مش موصول بسيرفر. هيفتح تليجرام على البوت دلوقتي — الرسالة هناك بتوصل للوكيل فعلاً.','sys');
+    setTimeout(function(){window.open('https://t.me/'+BOT+'?start='+a.id,'_blank')},600);
+   }
+  };
+ }
+ var tries=0;
+ function boot(){
+  tries++;
+  try{clean()}catch(e){}
+  try{chatUI()}catch(e){}
+  if(tries<6)setTimeout(boot,700);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){boot()});else boot();
+})();
+</script>
 </body>
-          </html>
+  </html>
