@@ -79,9 +79,15 @@ var TZ = 'Asia/Muscat';
 function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 function dt(ms){ if(!ms) return ''; try{ return new Date(ms).toLocaleString('ar-EG',{timeZone:TZ,dateStyle:'medium',timeStyle:'short'}); }catch(e){ return new Date(ms).toLocaleString(); } }
 function hm(ms){ if(!ms) return ''; try{ return new Date(ms).toLocaleTimeString('ar-EG',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}); }catch(e){ return ''; } }
-function initials(name){ return (String(name||'?').trim().split(/\s+/)[0]||'?').slice(0,2); }
+function initials(name){ var w=String(name||'?').trim().split(/\s+/)[0]||'?'; w=w.replace(/^ال/,''); return (w||'?').slice(0,2); }
 var STATUS={draft:['b-draft','مسودة — مستنية موافقتك'],approved:['b-approved','معتمد — لسه ما اتنفذش'],running:['b-running','جاري التنفيذ'],executed:['b-executed','اتنفذ'],rejected:['b-rejected','مرفوض']};
 function badge(st){ var x=STATUS[st]||['b-draft',st||'—']; return '<span class="badge '+x[0]+'">'+esc(x[1])+'</span>'; }
+function fmtWhen(w){
+  var s=String(w||'');
+  var d=new Date(s);
+  if(!isNaN(d.getTime())){ try{ return d.toLocaleString('ar-EG',{timeZone:TZ,dateStyle:'medium',timeStyle:'short'}); }catch(e){ return s; } }
+  return s;
+}
 function q(name){ var m=new RegExp('[?&]'+name+'=([^&]*)').exec(location.search); return m?decodeURIComponent(m[1]):''; }
 function toast(t){ var el=document.getElementById('toast'); el.textContent=t||''; if(t) setTimeout(function(){ if(el.textContent===t) el.textContent=''; },4000); }
 function get(url){ return fetch(url,{cache:'no-store'}).then(function(r){ return r.json(); }); }
@@ -118,7 +124,7 @@ function renderMeeting(m){
       '</div>';
   }).join('') || '<div style="color:#8fa6c4">مفيش خطة مسجلة.</div>';
 
-  var head='<h1>'+esc(m.topic||'اجتماع')+'</h1><div class="meta"><span>'+esc(dt(m.ts))+'</span>'+(m.when_at?'<span>موعد مقترح: '+esc(m.when_at)+'</span>':'')+'<span>'+badge(m.status)+'</span></div>'+
+  var head='<h1>'+esc(m.topic||'اجتماع')+'</h1><div class="meta"><span>'+esc(dt(m.ts))+'</span>'+(m.when_at?'<span>موعد مقترح: <bdi dir="ltr">'+esc(fmtWhen(m.when_at))+'</bdi></span>':'')+'<span>'+badge(m.status)+'</span></div>'+
     '<div class="chips">'+(m.participants||[]).map(function(p){ return '<span class="chip">'+esc(p.name||p.id)+'</span>'; }).join('')+'</div>';
 
   return head+
