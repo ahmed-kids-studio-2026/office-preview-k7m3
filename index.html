@@ -2796,7 +2796,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   var wrap=document.createElement('div');wrap.id='chatWrap';
   wrap.innerHTML='<div id="chatBox"><div id="chatHead">شات الوكيل<button id="chatClose">×</button></div>'+
    '<div id="chatTabs"></div><div id="chatNote"></div><div id="chatLog"></div>'+
-   '<div id="chatRow"><textarea id="chatInput" placeholder="اكتب اللي عايزه…"></textarea><button id="chatSend">إرسال</button></div></div>';
+   '<div id="chatRow"><input type="file" id="chatFile" accept="image/*" style="display:none"><button id="chatPic" title="ابعت صورة للاستوديو" style="background:#16202f;border:1px solid #26364a;border-radius:10px;color:#b9c7d8;font:800 15px system-ui;padding:0 12px;cursor:pointer">صورة</button><textarea id="chatInput" placeholder="اكتب اللي عايزه…"></textarea><button id="chatSend">إرسال</button></div></div>';
   document.body.appendChild(wrap);
   var cur=AGENTS[0].id;
   var DEPTS=[['design','الاستوديو'],['review','التدقيق'],['dev','البرمجة'],['manager','الإدارة'],['marketing','التسويق'],['production','الحسابات']];
@@ -2836,6 +2836,28 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   document.getElementById('chatClose').onclick=function(){wrap.classList.remove('on')};
   wrap.onclick=function(e){if(e.target===wrap)wrap.classList.remove('on')};
   function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;var log=document.getElementById('chatLog');log.appendChild(d);log.scrollTop=log.scrollHeight}
+  document.getElementById('chatPic').onclick=function(){document.getElementById('chatFile').click()};
+  document.getElementById('chatFile').onchange=function(){
+   var f=this.files&&this.files[0];if(!f)return;
+   var box=document.getElementById('chatBox');
+   if(f.size>1000000){addMsg('الصورة كبيرة — الحد 1 ميجا. صغّرها وجرب تاني.','sys');this.value='';return}
+   var a=AGENTS.filter(function(x){return x.id===cur})[0];
+   addMsg('صورة: '+f.name,'me');
+   addMsg('بيبعت الصورة للاستوديو…','sys');
+   var fr=new FileReader();
+   fr.onload=function(){
+    fetch('https://office-agents.ahmed-y-mtcit.workers.dev/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:a.id,text:(document.getElementById('chatInput').value||'').trim(),image:fr.result})})
+     .then(function(r){return r.json()})
+     .then(function(j){
+       if(j&&j.reply){addMsg(j.reply,'sys');document.getElementById('chatInput').value=''}
+       else if(j&&j.error==='too-big'){addMsg('الصورة كبيرة على التخزين.','sys')}
+       else{addMsg('الاستوديو مقدرش يستقبل الصورة دلوقتي.','sys')}
+     })
+     .catch(function(){addMsg('مش قادر أوصل للسيرفر دلوقتي.','sys')});
+   };
+   fr.readAsDataURL(f);
+   this.value='';
+  };
   document.getElementById('chatSend').onclick=function(){
    var inp=document.getElementById('chatInput');var txt=(inp.value||'').trim();if(!txt)return;
    var a=AGENTS.filter(function(x){return x.id===cur})[0];
@@ -2871,4 +2893,4 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 .floor.imgmode .agent-dot:hover .nm,.floor.imgmode .agent-dot:focus .nm{display:block!important;position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:99;background:rgba(9,14,24,.92);color:#fff;border-radius:6px;padding:1px 5px;white-space:nowrap;font-size:10px}
 </style>
 </body>
-   </html>
+  </html>
