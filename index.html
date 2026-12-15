@@ -2714,10 +2714,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (function(){
  var BOT='Ayghabourbot';
  var AGENTS=[
-  {id:'studio',name:'الاستوديو',role:'صور وفيديو 3D',works:true,note:'ينفّذ صور وفيديو على كوتا مجانية محدودة. الفيديو الطويل والـ3D الثقيل محتاج GPU مدفوع — ده مش شغال مجانًا.'},
-  {id:'dev',name:'المبرمج',role:'كود وتطبيقات',works:true,note:'بينفّذ فعليًا: كود، صفحات، نشر على GitHub. شغال مجانًا.'},
-  {id:'research',name:'الباحث',role:'بحث وأدوات',works:true,note:'بينفّذ فعليًا: بحث في الويب وGitHub وفحص تراخيص. شغال مجانًا.'}
- ];
+  {id:'s1',name:'كاتب السكربتات',role:'سكربتات فيديو',dept:'design'},
+  {id:'s2',name:'المخرج',role:'إخراج',dept:'design'},
+  {id:'s3',name:'صور المشاهد',role:'برومبتات صور',dept:'design'},
+  {id:'s4',name:'المونتاج',role:'مونتاج',dept:'design'},
+  {id:'s5',name:'الصوت والتعليق',role:'تعليق صوتي',dept:'design'},
+  {id:'s6',name:'الأنيميشن',role:'أنيميشن 2D',dept:'design'},
+  {id:'s7',name:'وكيل 3D',role:'مشاهد 3D',dept:'design'},
+  {id:'r1',name:'المدقق الشرعي',role:'تدقيق شرعي',dept:'review'},
+  {id:'r2',name:'المدقق اللغوي',role:'تدقيق عربي',dept:'review'},
+  {id:'r3',name:'مدقق التايتل',role:'تايتلات',dept:'review'},
+  {id:'r4',name:'QA',role:'فحص قبل النشر',dept:'review'},
+  {id:'r5',name:'الباحث',role:'بحث وأدوات',dept:'review'},
+  {id:'d1',name:'CTO',role:'معمارية',dept:'dev'},
+  {id:'d2',name:'باك إند',role:'سيرفر وAPI',dept:'dev'},
+  {id:'d3',name:'فرونت إند',role:'واجهات',dept:'dev'},
+  {id:'d4',name:'الأمن',role:'أمن',dept:'dev'},
+  {id:'d5',name:'مراجع الكود',role:'مراجعة كود',dept:'dev'},
+  {id:'d6',name:'التيستنج',role:'اختبارات',dept:'dev'},
+  {id:'d7',name:'DBA',role:'قواعد بيانات',dept:'dev'},
+  {id:'m1',name:'المدير العام',role:'إدارة عليا',dept:'manager'},
+  {id:'m2',name:'HR',role:'تقييم أداء',dept:'manager'},
+  {id:'b1',name:'النشر والإعلام',role:'سوشيال ميديا',dept:'marketing'},
+  {id:'b2',name:'المبيعات',role:'بيع ومتابعة',dept:'marketing'},
+  {id:'b3',name:'المشتريات',role:'موردين',dept:'production'},
+  {id:'b4',name:'الحسابات',role:'ميزانية',dept:'production'} ];
  function clean(){
   ['.banner','.simchip','#btnSim'].forEach(function(sel){
    [].slice.call(document.querySelectorAll(sel)).forEach(function(e){e.remove()});
@@ -2797,7 +2818,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     '<div style="flex-basis:100%;height:0"></div>'+
     list.map(function(x){
      return '<button class="chatTab ag '+(x.id===cur?'on':'')+'" data-a="'+x.id+'">'+x.name+'</button>'}).join('');
-   var truth=NOTES[a.status]||NOTES.available;
+   var truth=(a.id.indexOf('d')===0)?'هيكل موجود واللوب مش مكتمل — بيرد على المشاكل التقنية، مش بينفذ commits لسه.':
+    (a.id.indexOf('b')===0)?'دور على الورق — بيرد ويخطط، مش بينفذ.':
+    (a.id==='m1'||a.id==='m2')?'دور إداري — بيرد ويقيّم، مش بينفذ.':NOTES.working;
    if(a.id==='s7')truth='رد تخطيط وبرومبتات. الرندر الثقيل محتاج GPU مدفوع.';
    if(a.id==='r5')truth='بحث ويب حقيقي وفحص تراخيص.';
    document.getElementById('chatNote').innerHTML='<b>'+a.name+'</b> — '+a.role+'. '+truth;
