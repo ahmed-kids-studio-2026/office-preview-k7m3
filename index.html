@@ -2845,6 +2845,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   document.getElementById('chatClose').onclick=function(){wrap.classList.remove('on')};
   wrap.onclick=function(e){if(e.target===wrap)wrap.classList.remove('on')};
   function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;var log=document.getElementById('chatLog');log.appendChild(d);log.scrollTop=log.scrollHeight}
+  var SESSION=(function(){try{var k='office-session';var v=localStorage.getItem(k);if(!v){v='s'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}return v}catch(e){return 'anon'}})();
   var PLAN=null;
   function renderPlan(){
    var box=document.getElementById('planBox');
@@ -2878,7 +2879,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   }
   function runStep(st,text,btn,row){
    btn.disabled=true;btn.textContent='بيشتغل…';
-   fetch('https://office-agents.ahmed-y-mtcit.workers.dev/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:PLAN.id,n:st.n,text:text,task:PLAN.task})})
+   fetch('https://office-agents.ahmed-y-mtcit.workers.dev/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:PLAN.id,n:st.n,text:text,task:PLAN.task,session:SESSION})})
     .then(function(r){return r.json()})
     .then(function(j){
      if(j&&j.reply){PLAN.outs[st.n]={reply:j.reply,commit:j.commit};renderPlan()}
@@ -2915,7 +2916,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    var api=window.CHAT_API||'https://office-agents.ahmed-y-mtcit.workers.dev/chat';
    if(taskMode){
     addMsg('بيبعت للمدير العام عشان يعمل خطة…','sys');
-    fetch('https://office-agents.ahmed-y-mtcit.workers.dev/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})})
+    fetch('https://office-agents.ahmed-y-mtcit.workers.dev/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt,session:SESSION})})
      .then(function(r){return r.json()})
      .then(function(j){
        if(j&&j.steps&&j.steps.length){
@@ -2929,7 +2930,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    }
    if(api){
     addMsg('بيبعت للوكيل…','sys');
-    fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:a.id,text:txt})})
+    fetch(api,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:a.id,text:txt,session:SESSION})})
      .then(function(r){return r.json()}).then(function(j){addMsg((j&&j.reply)||'تم الاستلام.','sys')})
      .catch(function(){addMsg('مش قادر أوصل للسيرفر دلوقتي.','sys')});
    }else{
