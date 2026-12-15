@@ -2818,7 +2818,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     '<div style="flex-basis:100%;height:0"></div>'+
     list.map(function(x){
      return '<button class="chatTab ag '+(x.id===cur?'on':'')+'" data-a="'+x.id+'">'+x.name+'</button>'}).join('');
-   var truth=(a.id.indexOf('d')===0)?'هيكل موجود واللوب مش مكتمل — بيرد على المشاكل التقنية، مش بينفذ commits لسه.':
+   var truth=(a.id.indexOf('d')===0)?'بينفذ فعلاً: بيرد ويكتب commits حقيقية على ريبو اللوحة. تشغيل واختبار الكود مش تلقائي لسه.':
     (a.id.indexOf('b')===0)?'دور على الورق — بيرد ويخطط، مش بينفذ.':
     (a.id==='m1'||a.id==='m2')?'دور إداري — بيرد ويقيّم، مش بينفذ.':NOTES.working;
    if(a.id==='s7')truth='رد تخطيط وبرومبتات. الرندر الثقيل محتاج GPU مدفوع.';
