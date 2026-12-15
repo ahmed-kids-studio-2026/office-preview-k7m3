@@ -2845,6 +2845,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   document.getElementById('chatClose').onclick=function(){wrap.classList.remove('on')};
   wrap.onclick=function(e){if(e.target===wrap)wrap.classList.remove('on')};
   function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;var log=document.getElementById('chatLog');log.appendChild(d);log.scrollTop=log.scrollHeight}
+  var PLAN=null;
+  function renderPlan(){
+   var box=document.getElementById('planBox');
+   if(!box){box=document.createElement('div');box.id='planBox';document.getElementById('chatLog').appendChild(box)}
+   box.innerHTML='';
+   var h=document.createElement('div');h.className='msg sys';
+   h.textContent='خطة المدير العام ('+PLAN.steps.length+' خطوات) — راجعها وعدّل اللي تحبه قبل التشغيل:';
+   box.appendChild(h);
+   PLAN.steps.forEach(function(st){
+    var row=document.createElement('div');row.className='msg sys';
+    row.style.textAlign='right';row.style.background='#0c1420';row.style.border='1px solid #24344a';row.style.borderRadius='10px';row.style.padding='8px';row.style.alignSelf='stretch';row.style.maxWidth='100%';
+    var head=document.createElement('div');
+    head.innerHTML='<b>'+st.n+'. '+st.name+'</b> — '+(st.tool?'تنفيذ':'رد/مقترح')+' <span style="color:#7f93ab">('+st.out+')</span>';
+    row.appendChild(head);
+    var ta=document.createElement('textarea');ta.value=st.title;ta.rows=2;
+    ta.style.cssText='width:100%;margin-top:6px;background:#101827;color:#e8eef7;border:1px solid #24344a;border-radius:8px;font:12px system-ui;padding:6px';
+    row.appendChild(ta);
+    var btn=document.createElement('button');btn.textContent='شغّل';btn.className='chatTab';btn.style.marginTop='6px';
+    var prevDone = st.n===1 || !!PLAN.outs[st.n-1];
+    btn.disabled=!prevDone || !!PLAN.outs[st.n];
+    if(PLAN.outs[st.n])btn.textContent='تم';
+    btn.onclick=function(){runStep(st,ta.value,btn,row)};
+    row.appendChild(btn);
+    var out=document.createElement('div');out.className='out';
+    out.style.cssText='margin-top:6px;color:#cfe0f2;font-size:12px;white-space:pre-wrap';
+    if(PLAN.outs[st.n])out.textContent=PLAN.outs[st.n].reply+(PLAN.outs[st.n].commit?'\n'+PLAN.outs[st.n].commit:'');
+    row.appendChild(out);
+    box.appendChild(row);
+   });
+   var log=document.getElementById('chatLog');log.scrollTop=log.scrollHeight;
+  }
+  function runStep(st,text,btn,row){
+   btn.disabled=true;btn.textContent='بيشتغل…';
+   fetch('https://office-agents.ahmed-y-mtcit.workers.dev/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:PLAN.id,n:st.n,text:text,task:PLAN.task})})
+    .then(function(r){return r.json()})
+    .then(function(j){
+     if(j&&j.reply){PLAN.outs[st.n]={reply:j.reply,commit:j.commit};renderPlan()}
+     else{btn.disabled=false;btn.textContent='شغّل';row.querySelector('.out').textContent='مقدرتش أشغّل الخطوة دي دلوقتي.'}
+    })
+    .catch(function(){btn.disabled=false;btn.textContent='شغّل'});
+  }
   document.getElementById('chatPic').onclick=function(){document.getElementById('chatFile').click()};
   document.getElementById('chatFile').onchange=function(){
    var f=this.files&&this.files[0];if(!f)return;
@@ -2873,16 +2914,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    addMsg(txt,'me');inp.value='';
    var api=window.CHAT_API||'https://office-agents.ahmed-y-mtcit.workers.dev/chat';
    if(taskMode){
-    var url='https://office-agents.ahmed-y-mtcit.workers.dev/task';
-    addMsg('بيبعت للمدير العام…','sys');
-    fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})})
+    addMsg('بيبعت للمدير العام عشان يعمل خطة…','sys');
+    fetch('https://office-agents.ahmed-y-mtcit.workers.dev/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt})})
      .then(function(r){return r.json()})
      .then(function(j){
-       if(j&&j.routed_to){
-         addMsg('المدير العام حوّل التاسك لـ '+j.name+' — '+j.why,'sys');
-         addMsg(j.reply,'sys');
-       } else if(j&&j.error){addMsg('مقدرتش أحوّل التاسك دلوقتي ('+j.error+').','sys')}
-       else {addMsg('مفيش رد من المدير العام دلوقتي.','sys')}
+       if(j&&j.steps&&j.steps.length){
+         PLAN={id:j.id,task:txt,steps:j.steps,outs:{}};
+         renderPlan();
+       } else if(j&&j.error){addMsg('مقدرتش أعمل خطة دلوقتي ('+j.error+').','sys')}
+       else {addMsg('مفيش خطة رجعت من المدير العام.','sys')}
      })
      .catch(function(){addMsg('مش قادر أوصل للسيرفر دلوقتي.','sys')});
     return;
