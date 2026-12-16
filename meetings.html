@@ -218,6 +218,17 @@ function runAll(){
   next();
 }
 
+(function(){ var k=q('k'); if(!k) return; KEY=k; try{ localStorage.setItem('office_key',k); }catch(e){}
+  try{ var u=new URL(location.href); u.searchParams.delete('k'); var qs=u.searchParams.toString(); history.replaceState(null,'',u.pathname+(qs?'?'+qs:'')); }catch(e){} })();
+
+function logoutBtn(){
+  var b=document.createElement('button');
+  b.type='button'; b.textContent='تسجيل خروج الجهاز';
+  b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:50;background:#16263c;color:#9fb6d1;border:1px solid #24405f;border-radius:10px;padding:8px 12px;font-size:12px;font-family:inherit';
+  b.onclick=function(){ try{ localStorage.removeItem('office_key'); }catch(e){} KEY=''; location.href=location.pathname; };
+  document.body.appendChild(b);
+}
+if(KEY) logoutBtn();
 load(q('id'));
 </script>
 </body>
