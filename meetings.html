@@ -90,8 +90,23 @@ function fmtWhen(w){
 }
 function q(name){ var m=new RegExp('[?&]'+name+'=([^&]*)').exec(location.search); return m?decodeURIComponent(m[1]):''; }
 function toast(t){ var el=document.getElementById('toast'); el.textContent=t||''; if(t) setTimeout(function(){ if(el.textContent===t) el.textContent=''; },4000); }
-function get(url){ return fetch(url,{cache:'no-store'}).then(function(r){ return r.json(); }); }
-function post(url,body){ return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){ return r.json(); }); }
+var KEY=''; try{ KEY=localStorage.getItem('office_key')||''; }catch(e){}
+function hdrs(extra){ var h=extra||{}; if(KEY) h['x-internal-key']=KEY; return h; }
+function get(url){ return fetch(url,{cache:'no-store',headers:hdrs()}).then(function(r){ if(r.status===403) throw new Error('forbidden'); return r.json(); }); }
+function post(url,body){ return fetch(url,{method:'POST',headers:hdrs({'Content-Type':'application/json'}),body:JSON.stringify(body)}).then(function(r){ if(r.status===403) throw new Error('forbidden'); return r.json(); }); }
+function keyGate(msg){
+  document.getElementById('app').innerHTML='<div class="card" style="max-width:520px;margin:32px auto"><h2>الصفحة دي محتاجة مفتاح</h2>'+
+    '<div style="color:#8fa6c4;font-size:14px;line-height:1.9;margin-bottom:12px">محاضر الاجتماعات والموافقة على التنفيذ مش مفتوحة لأي حد. اكتب المفتاح الداخلي مرة واحدة على الجهاز ده وهيتحفظ.</div>'+
+    (msg?'<div style="color:#fca5a5;font-size:13px;margin-bottom:10px">'+esc(msg)+'</div>':'')+
+    '<input id="k" autocomplete="off" placeholder="المفتاح" style="width:100%;box-sizing:border-box;padding:12px;border-radius:12px;border:1px solid #24405f;background:#0d1a2b;color:#eaf1fb;font-size:15px">'+
+    '<button id="kb" style="margin-top:10px;padding:12px 18px;border-radius:12px;border:0;background:#2563eb;color:#fff;font-size:15px">دخول</button></div>';
+  document.getElementById('kb').onclick=function(){
+    var v=(document.getElementById('k').value||'').trim(); if(!v) return;
+    KEY=v; try{ localStorage.setItem('office_key',v); }catch(e){}
+    load(q('id'));
+  };
+  document.getElementById('bar').hidden=true;
+}
 
 var CUR=null, BUSY=false;
 
@@ -157,11 +172,17 @@ function bar(m){
 }
 
 function load(id){
-  if(!id){ return renderList().then(function(h){ document.getElementById('app').innerHTML=h; bar(null); }); }
+  if(!KEY){ keyGate(''); return; }
+  if(!id){ return renderList().then(function(h){ document.getElementById('app').innerHTML=h; bar(null); }).catch(onForbidden); }
   return get(API+'/meeting?id='+encodeURIComponent(id)).then(function(m){
     if(!m || m.error){ document.getElementById('app').innerHTML='<div class="empty">الاجتماع مش موجود.<br><a class="back" style="display:inline-block;margin-top:12px" href="?">كل الاجتماعات</a></div>'; bar(null); return; }
     CUR=m; document.getElementById('app').innerHTML=renderMeeting(m); bar(m);
-  });
+  }).catch(onForbidden);
+}
+
+function onForbidden(e){
+  if(String(e&&e.message)==='forbidden'){ KEY=''; try{ localStorage.removeItem('office_key'); }catch(_){} keyGate('المفتاح مش مقبول.'); return; }
+  toast('مشكلة شبكة، جرّب تحديث الصفحة');
 }
 
 function approve(){
