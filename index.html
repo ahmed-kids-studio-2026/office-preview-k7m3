@@ -2850,10 +2850,21 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   fab.onclick=function(){wrap.classList.add('on');try{mountResults()}catch(e){}document.getElementById('chatInput').focus()};
   document.getElementById('chatClose').onclick=function(){wrap.classList.remove('on')};
   wrap.onclick=function(e){if(e.target===wrap)wrap.classList.remove('on')};
+  var PREVIEW_BASE='https://ahmed-kids-studio-2026.github.io/office-preview-k7m3/';
+  function previewUrl(u){
+   try{
+    var abs=new URL(String(u||''),location.href).href;
+    if(abs.indexOf(PREVIEW_BASE)!==0) return '';
+    if(abs.indexOf('..')>=0) return '';
+    return abs;
+   }catch(e){ return ''; }
+  }
   function resultCard(it){
+   var pu=previewUrl(it&&it.url);
+   if(!pu) return null;
    var w=document.createElement('div');
    w.style.cssText='margin:8px 0;border:1px solid #24344a;border-radius:12px;overflow:hidden;background:#0c1420';
-   var u=it.url||'';
+   var u=pu;
    var head=document.createElement('div');
    head.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;font-size:12px;color:#cfe0f2';
    head.innerHTML='<span>'+esc(it.title||'نتيجة')+'</span>';
@@ -2881,12 +2892,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    box.appendChild(h);
    log.parentNode.insertBefore(box,log);
    fetch('results.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-    (j.items||[]).slice(0,3).forEach(function(it){box.appendChild(resultCard(it))});
+    (j.items||[]).slice(0,3).forEach(function(it){var c=resultCard(it);if(c)box.appendChild(c)});
    }).catch(function(){});
   }
   function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;var log=document.getElementById('chatLog');log.appendChild(d);
    var m=String(t||'').match(/https?:\/\/[^\s]+\.(html|png|jpe?g|webp)/i);
-   if(m)log.appendChild(resultCard({title:'نتيجة الوكيل',url:m[0]}));
+   if(m){var c=resultCard({title:'نتيجة الوكيل',url:m[0]});if(c)log.appendChild(c)}
    log.scrollTop=log.scrollHeight}
   var SESSION=(function(){try{var k='office-session';var v=localStorage.getItem(k);if(!v){v='s'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}return v}catch(e){return 'anon'}})();
   var PLAN=null;
