@@ -2846,10 +2846,45 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    });
   }
   render();
-  fab.onclick=function(){wrap.classList.add('on');document.getElementById('chatInput').focus()};
+  try{mountResults()}catch(e){}
+  fab.onclick=function(){wrap.classList.add('on');try{mountResults()}catch(e){}document.getElementById('chatInput').focus()};
   document.getElementById('chatClose').onclick=function(){wrap.classList.remove('on')};
   wrap.onclick=function(e){if(e.target===wrap)wrap.classList.remove('on')};
-  function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;var log=document.getElementById('chatLog');log.appendChild(d);log.scrollTop=log.scrollHeight}
+  function resultCard(it){
+   var w=document.createElement('div');
+   w.style.cssText='margin:8px 0;border:1px solid #24344a;border-radius:12px;overflow:hidden;background:#0c1420';
+   var u=it.url||'';
+   var head=document.createElement('div');
+   head.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;font-size:12px;color:#cfe0f2';
+   head.innerHTML='<span>'+esc(it.title||'نتيجة')+'</span>';
+   var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='افتح بالكامل ↗';
+   a.style.cssText='color:#7dd3fc;font-size:11px;text-decoration:none;white-space:nowrap';
+   head.appendChild(a);w.appendChild(head);
+   if(/\.(png|jpe?g|webp|gif)$/i.test(u)){
+    var img=document.createElement('img');img.src=u;img.style.cssText='width:100%;display:block';w.appendChild(img);
+   } else {
+    var f=document.createElement('iframe');f.src=u;f.loading='lazy';
+    f.style.cssText='width:100%;height:340px;border:0;display:block;background:#0b1220';w.appendChild(f);
+   }
+   return w;
+  }
+  function mountResults(){
+   var log=document.getElementById('chatLog');if(!log||document.getElementById('resBox'))return;
+   var box=document.createElement('div');box.id='resBox';
+   box.style.cssText='padding:8px;border-bottom:1px solid #22303f;max-height:52vh;overflow:auto';
+   var h=document.createElement('div');
+   h.style.cssText='font-size:11px;color:#7f93ab;margin:2px 0 8px';
+   h.textContent='آخر نتائج الوكلاء — بتتعرض هنا جوه اللوحة مش لينكات برة';
+   box.appendChild(h);
+   log.parentNode.insertBefore(box,log);
+   fetch('results.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
+    (j.items||[]).slice(0,3).forEach(function(it){box.appendChild(resultCard(it))});
+   }).catch(function(){});
+  }
+  function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;var log=document.getElementById('chatLog');log.appendChild(d);
+   var m=String(t||'').match(/https?:\/\/[^\s]+\.(html|png|jpe?g|webp)/i);
+   if(m)log.appendChild(resultCard({title:'نتيجة الوكيل',url:m[0]}));
+   log.scrollTop=log.scrollHeight}
   var SESSION=(function(){try{var k='office-session';var v=localStorage.getItem(k);if(!v){v='s'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}return v}catch(e){return 'anon'}})();
   var PLAN=null;
   function renderPlan(){
