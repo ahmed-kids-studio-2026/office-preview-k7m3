@@ -109,7 +109,29 @@
   fab.onclick=function(){wrap.classList.add('on');try{window.OfficeResults.mountResults()}catch(e){}document.getElementById('chatInput').focus()};
   document.getElementById('chatClose').onclick=function(){wrap.classList.remove('on')};
   wrap.onclick=function(e){if(e.target===wrap)wrap.classList.remove('on')};
-    function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;var log=document.getElementById('chatLog');log.appendChild(d);
+    function mdFmt(t){
+   var s=String(t==null?'':t);
+   s=s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+   s=s.replace(/^\s*[-=_*]{3,}\s*$/gm,'');
+   s=s.replace(/^\s*\|?[\s:\-|]{7,}\|?\s*$/gm,'');
+   s=s.split('\n').map(function(l){
+    if(/^\s*\|/.test(l)){
+     var cells=l.replace(/^\s*\|/,'').replace(/\|\s*$/,'').split('|').map(function(c){return c.trim()}).filter(function(c){return c.length});
+     if(cells.length) return cells.join(' · ');
+     return '';
+    }
+    return l;
+   }).join('\n');
+   s=s.replace(/^\s*#{1,6}\s*(.+)$/gm,'<strong>$1</strong>');
+   s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+   s=s.split('\n').map(function(l){
+    if(/^\s*[-*•]\s+/.test(l)) return '<div class="li">• '+l.replace(/^\s*[-*•]\s+/,'')+'</div>';
+    return l;
+   }).join('\n');
+   s=s.replace(/\n{3,}/g,'\n\n').trim();
+   return s;
+  }
+  function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.innerHTML=mdFmt(t);var log=document.getElementById('chatLog');log.appendChild(d);
    var m=String(t||'').match(/https?:\/\/[^\s]+\.(html|png|jpe?g|webp)/i);
    if(m){var c=window.OfficeResults.resultCard({title:'نتيجة الوكيل',url:m[0]});if(c)log.appendChild(c)}
    log.scrollTop=log.scrollHeight}
