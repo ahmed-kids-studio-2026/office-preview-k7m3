@@ -643,3 +643,7 @@ button,input,select,textarea{font-family:inherit}
 .floor.imgmode .agent-dot .nm{display:none!important}
 .floor.imgmode .agent-dot:hover .nm,.floor.imgmode .agent-dot:focus .nm{display:block!important;position:absolute;top:100%;left:50%;transform:translateX(-50%);z-index:99;background:rgba(9,14,24,.92);color:#fff;border-radius:6px;padding:1px 5px;white-space:nowrap;font-size:10px}
 
+
+/* chat message formatting */
+.msg .li{padding-inline-start:2px;margin:1px 0}
+.msg strong{font-weight:800;color:#f1f6fc}
