@@ -8,7 +8,10 @@
   var ST={draft:['#fcd34d','مستنية موافقة'],approved:['#7dd3fc','معتمد'],running:['#c4b5fd','جاري التنفيذ'],executed:['#6ee7b7','اتنفذ'],rejected:['#fca5a5','مرفوض']};
   function load(){
     var el=document.getElementById('realMeets'); if(!el) return;
-    fetch(API+'/meetings',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+    var key=''; try{ key=localStorage.getItem('office_key')||''; }catch(e){}
+    var h={}; if(key) h['x-internal-key']=key;
+    fetch(API+'/meetings',{cache:'no-store',headers:h}).then(function(r){ if(r.status===403) return {locked:true}; return r.json() }).then(function(d){
+      if(d&&d.locked){el.innerHTML='<div style="color:#b9aee6">محاضر الاجتماعات محمية. <a href="./meetings.html" style="color:#7dd3fc">افتح صفحة الاجتماعات</a></div>';return}
       var ms=(d&&d.meetings)||[];
       if(!ms.length){el.innerHTML='<div style="color:#b9aee6">مفيش اجتماعات حقيقية مسجلة لسه.</div>';return}
       el.innerHTML=ms.map(function(m){
