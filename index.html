@@ -2819,165 +2819,39 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
    var a=AGENTS.filter(function(x){return x.id===cur})[0];
    var taskTab='<button class="chatTab tk '+(taskMode?'on':'')+'" data-tk="1">ابعت تاسك</button><div style="flex-basis:100%;height:0"></div>';
    if(taskMode){
-    document.getElementById('chatTabs').innerHTML=taskTab;
-    document.getElementById('chatNote').innerHTML='<b>ابعت تاسك</b> — المدير العام بيستلمه ويحوّله للوكيل المناسب من الـ25، والوكيل بيرد بنفسه.';
-    [].slice.call(document.querySelectorAll('.chatTab.tk')).forEach(function(b){b.onclick=function(){taskMode=false;render()}});
-    return;
-   }
-   document.getElementById('chatTabs').innerHTML=taskTab+DEPTS.map(function(d){
-    var n=AGENTS.filter(function(x){return x.dept===d[0]}).length;
-    if(!n)return '';
-    return '<button class="chatTab dept '+(d[0]===curDept?'on':'')+'" data-d="'+d[0]+'">'+d[1]+' ('+n+')</button>'}).join('')+
-    '<div style="flex-basis:100%;height:0"></div>'+
-    list.map(function(x){
-     return '<button class="chatTab ag '+(x.id===cur?'on':'')+'" data-a="'+x.id+'">'+x.name+'</button>'}).join('');
-   var truth=(a.id.indexOf('d')===0)?'بينفذ فعلاً: بيرد ويكتب commits حقيقية على ريبو اللوحة. تشغيل واختبار الكود مش تلقائي لسه.':
-    (a.id.indexOf('b')===0)?'دور على الورق — بيرد ويخطط، مش بينفذ.':
-    (a.id==='m1'||a.id==='m2')?'دور إداري — بيرد ويقيّم، مش بينفذ.':NOTES.working;
-   if(a.id==='s7')truth='رد تخطيط وبرومبتات. الرندر الثقيل محتاج GPU مدفوع.';
-   if(a.id==='r5')truth='بحث ويب حقيقي وفحص تراخيص.';
-   document.getElementById('chatNote').innerHTML='<b>'+a.name+'</b> — '+a.role+'. '+truth;
-   [].slice.call(document.querySelectorAll('.chatTab.tk')).forEach(function(b){b.onclick=function(){taskMode=true;render()}});
-   [].slice.call(document.querySelectorAll('.chatTab.dept')).forEach(function(b){
-    b.onclick=function(){curDept=b.dataset.d;var l=AGENTS.filter(function(x){return x.dept===curDept});if(l.length)cur=l[0].id;render()};
-   });
-   [].slice.call(document.querySelectorAll('.chatTab.ag')).forEach(function(b){
-    b.onclick=function(){cur=b.dataset.a;render()};
-   });
-  }
-  render();
-  try{mountResults()}catch(e){}
-  fab.onclick=function(){wrap.classList.add('on');try{mountResults()}catch(e){}document.getElementById('chatInput').focus()};
-  document.getElementById('chatClose').onclick=function(){wrap.classList.remove('on')};
-  wrap.onclick=function(e){if(e.target===wrap)wrap.classList.remove('on')};
-  var PREVIEW_BASE='https://ahmed-kids-studio-2026.github.io/office-preview-k7m3/';
-  function previewUrl(u){
-   try{
-    var abs=new URL(String(u||''),location.href).href;
-    if(abs.indexOf(PREVIEW_BASE)!==0) return '';
-    if(abs.indexOf('..')>=0) return '';
-    return abs;
-   }catch(e){ return ''; }
-  }
-  function resultCard(it){
-   var pu=previewUrl(it&&it.url);
-   if(!pu) return null;
-   var w=document.createElement('div');
-   w.style.cssText='margin:8px 0;border:1px solid #24344a;border-radius:12px;overflow:hidden;background:#0c1420';
-   var u=pu;
-   var head=document.createElement('div');
-   head.style.cssText='display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;font-size:12px;color:#cfe0f2';
-   head.innerHTML='<span>'+esc(it.title||'نتيجة')+'</span>';
-   var a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener';a.textContent='افتح بالكامل ↗';
-   a.style.cssText='color:#7dd3fc;font-size:11px;text-decoration:none;white-space:nowrap';
-   head.appendChild(a);w.appendChild(head);
-   if(/\.(png|jpe?g|webp|gif)$/i.test(u)){
-    var img=document.createElement('img');img.src=u;img.style.cssText='width:100%;display:block';w.appendChild(img);
-   } else {
-    var box=document.createElement('div');
-    box.style.cssText='width:100%;height:300px;overflow:hidden;position:relative;background:#0b1220';
-    var f=document.createElement('iframe');f.src=u;f.loading='lazy';
-    f.style.cssText='width:200%;height:600px;border:0;transform:scale(.5);transform-origin:top right;position:absolute;top:0;right:0';
-    box.appendChild(f);w.appendChild(box);
-   }
-   return w;
-  }
-  function mountResults(){
-   var log=document.getElementById('chatLog');if(!log||document.getElementById('resBox'))return;
-   var box=document.createElement('div');box.id='resBox';
-   box.style.cssText='padding:8px;border-bottom:1px solid #22303f;max-height:62vh;overflow:auto';
-   var h=document.createElement('div');
-   h.style.cssText='font-size:11px;color:#7f93ab;margin:2px 0 8px';
-   h.textContent='آخر نتائج الوكلاء — بتتعرض هنا جوه اللوحة مش لينكات برة';
-   box.appendChild(h);
-   log.parentNode.insertBefore(box,log);
-   fetch('results.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-    (j.items||[]).slice(0,3).forEach(function(it){var c=resultCard(it);if(c)box.appendChild(c)});
-   }).catch(function(){});
-  }
-  function addMsg(t,cls){var d=document.createElement('div');d.className='msg '+cls;d.textContent=t;var log=document.getElementById('chatLog');log.appendChild(d);
-   var m=String(t||'').match(/https?:\/\/[^\s]+\.(html|png|jpe?g|webp)/i);
-   if(m){var c=resultCard({title:'نتيجة الوكيل',url:m[0]});if(c)log.appendChild(c)}
-   log.scrollTop=log.scrollHeight}
-  var SESSION=(function(){try{var k='office-session';var v=localStorage.getItem(k);if(!v){v='s'+Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(k,v)}return v}catch(e){return 'anon'}})();
-  var PLAN=null;
-  function renderPlan(){
-   var box=document.getElementById('planBox');
-   if(!box){box=document.createElement('div');box.id='planBox';document.getElementById('chatLog').appendChild(box)}
-   box.innerHTML='';
-   var h=document.createElement('div');h.className='msg sys';
-   h.textContent='خطة المدير العام ('+PLAN.steps.length+' خطوات) — راجعها وعدّل اللي تحبه قبل التشغيل:';
-   box.appendChild(h);
-   PLAN.steps.forEach(function(st){
-    var row=document.createElement('div');row.className='msg sys';
-    row.style.textAlign='right';row.style.background='#0c1420';row.style.border='1px solid #24344a';row.style.borderRadius='10px';row.style.padding='8px';row.style.alignSelf='stretch';row.style.maxWidth='100%';
-    var head=document.createElement('div');
-    head.innerHTML='<b>'+st.n+'. '+st.name+'</b> — '+(st.tool?'تنفيذ':'رد/مقترح')+' <span style="color:#7f93ab">('+st.out+')</span>';
-    row.appendChild(head);
-    var ta=document.createElement('textarea');ta.value=st.title;ta.rows=2;
-    ta.style.cssText='width:100%;margin-top:6px;background:#101827;color:#e8eef7;border:1px solid #24344a;border-radius:8px;font:12px system-ui;padding:6px';
-    row.appendChild(ta);
-    var btn=document.createElement('button');btn.textContent='شغّل';btn.className='chatTab';btn.style.marginTop='6px';
-    var prevDone = st.n===1 || !!PLAN.outs[st.n-1];
-    btn.disabled=!prevDone || !!PLAN.outs[st.n];
-    if(PLAN.outs[st.n])btn.textContent='تم';
-    btn.onclick=function(){runStep(st,ta.value,btn,row)};
-    row.appendChild(btn);
-    var out=document.createElement('div');out.className='out';
-    out.style.cssText='margin-top:6px;color:#cfe0f2;font-size:12px;white-space:pre-wrap';
-    if(PLAN.outs[st.n])out.textContent=PLAN.outs[st.n].reply+(PLAN.outs[st.n].commit?'\n'+PLAN.outs[st.n].commit:'');
-    row.appendChild(out);
-    box.appendChild(row);
-   });
-   var log=document.getElementById('chatLog');log.scrollTop=log.scrollHeight;
-  }
-  function runStep(st,text,btn,row){
-   btn.disabled=true;btn.textContent='بيشتغل…';
-   fetch('https://office-agents.ahmed-y-mtcit.workers.dev/step',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:PLAN.id,n:st.n,text:text,task:PLAN.task,session:SESSION})})
-    .then(function(r){return r.json()})
-    .then(function(j){
-     if(j&&j.reply){PLAN.outs[st.n]={reply:j.reply,commit:j.commit};renderPlan()}
-     else{btn.disabled=false;btn.textContent='شغّل';row.querySelector('.out').textContent='مقدرتش أشغّل الخطوة دي دلوقتي.'}
-    })
-    .catch(function(){btn.disabled=false;btn.textContent='شغّل'});
-  }
-  document.getElementById('chatPic').onclick=function(){document.getElementById('chatFile').click()};
-  document.getElementById('chatFile').onchange=function(){
-   var f=this.files&&this.files[0];if(!f)return;
-   var box=document.getElementById('chatBox');
-   if(f.size>1000000){addMsg('الصورة كبيرة — الحد 1 ميجا. صغّرها وجرب تاني.','sys');this.value='';return}
-   var a=AGENTS.filter(function(x){return x.id===cur})[0];
-   addMsg('صورة: '+f.name,'me');
-   addMsg('بيبعت الصورة للاستوديو…','sys');
-   var fr=new FileReader();
-   fr.onload=function(){
-    fetch('https://office-agents.ahmed-y-mtcit.workers.dev/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({agent:a.id,text:(document.getElementById('chatInput').value||'').trim(),image:fr.result})})
-     .then(function(r){return r.json()})
-     .then(function(j){
-       if(j&&j.reply){addMsg(j.reply,'sys');document.getElementById('chatInput').value=''}
-       else if(j&&j.error==='too-big'){addMsg('الصورة كبيرة على التخزين.','sys')}
-       else{addMsg('الاستوديو مقدرش يستقبل الصورة دلوقتي.','sys')}
-     })
-     .catch(function(){addMsg('مش قادر أوصل للسيرفر دلوقتي.','sys')});
-   };
-   fr.readAsDataURL(f);
-   this.value='';
-  };
-  document.getElementById('chatSend').onclick=function(){
-   var inp=document.getElementById('chatInput');var txt=(inp.value||'').trim();if(!txt)return;
-   var a=AGENTS.filter(function(x){return x.id===cur})[0];
-   addMsg(txt,'me');inp.value='';
-   var api=window.CHAT_API||'https://office-agents.ahmed-y-mtcit.workers.dev/chat';
-   if(taskMode){
-    addMsg('بيبعت للمدير العام عشان يعمل خطة…','sys');
-    fetch('https://office-agents.ahmed-y-mtcit.workers.dev/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt,session:SESSION})})
-     .then(function(r){return r.json()})
-     .then(function(j){
-       if(j&&j.steps&&j.steps.length){
-         PLAN={id:j.id,task:txt,steps:j.steps,outs:{}};
-         renderPlan();
-       } else if(j&&j.error){addMsg('مقدرتش أعمل خطة دلوقتي ('+j.error+').','sys')}
-       else {addMsg('مفيش خطة رجعت من المدير العام.','sys')}
+    addMsg('المدير العام بيخطط وبيشغّل الخطوات لوحده…','sys');
+    var API2='https://office-agents.ahmed-y-mtcit.workers.dev/run';
+    fetch(API2,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:txt,session:SESSION})})
+     .then(function(r){
+       if(!r.ok||!r.body)throw new Error('bad response');
+       var rd=r.body.getReader(),dec=new TextDecoder(),buf='';
+       function handle(line){
+        if(!line.trim())return;
+        var o;try{o=JSON.parse(line)}catch(e){return}
+        if(o.type==='plan'){
+         addMsg('الخطة ('+o.steps.length+' خطوات): '+o.steps.map(function(x){return x.n+'. '+x.name}).join(' ← '),'sys');
+        } else if(o.type==='step'){
+         addMsg('خطوة '+o.n+' — '+o.owner+':\n'+(o.reply||''),'sys');
+        } else if(o.type==='error'){
+         addMsg('خطوة '+o.n+' ('+o.owner+') فشلت: '+o.error,'sys');
+        } else if(o.type==='skip'){
+         addMsg('خطوة '+o.n+' ('+o.owner+') اتخطت — سقف الوقت','sys');
+        } else if(o.type==='summary'){
+         addMsg(o.summary,'sys');
+        } else if(o.type==='fatal'){
+         addMsg('التشغيل وقف: '+o.error,'sys');
+        }
+       }
+       function pump(){
+        return rd.read().then(function(x){
+         if(x.done){ if(buf.trim())handle(buf); return; }
+         buf+=dec.decode(x.value,{stream:true});
+         var parts=buf.split('\n'); buf=parts.pop();
+         parts.forEach(handle);
+         return pump();
+        });
+       }
+       return pump();
      })
      .catch(function(){addMsg('مش قادر أوصل للسيرفر دلوقتي.','sys')});
     return;
