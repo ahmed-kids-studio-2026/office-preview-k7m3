@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0A0A2A">
+<title>Network Design and Security — 23-24 December</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0A2A; --panel:#1E1E3F; --ink:#FFFFFF; --muted:#CCCCCC;
+  --accent:#00BFFF; --accent2:#4A90E2; --line:rgba(120,170,255,.18);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+  font-family:Montserrat,"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+  -webkit-font-smoothing:antialiased}
+body{overflow:hidden}
+.deck{height:100svh;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;scroll-behavior:smooth;
+  background:
+    radial-gradient(900px 520px at 84% -12%, rgba(0,191,255,.15), transparent 62%),
+    radial-gradient(760px 520px at 6% 112%, rgba(74,144,226,.13), transparent 62%),
+    linear-gradient(180deg,#0A0A2A,#06061A 62%,#0A0A2A)}
+.slide{min-height:100svh;scroll-snap-align:start;scroll-snap-stop:always;display:flex;align-items:center;
+  justify-content:center;padding:clamp(10px,2.2vw,30px);position:relative}
+.card{position:relative;width:100%;max-width:1120px;border:1px solid var(--line);
+  border-radius:clamp(14px,1.6vw,22px);
+  background:linear-gradient(158deg,rgba(30,30,63,.94),rgba(9,9,30,.97));
+  padding:clamp(16px,2.5vw,42px);box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(120,170,255,.055) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,170,255,.055) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(circle at 74% 14%,#000,transparent 76%);
+  mask-image:radial-gradient(circle at 74% 14%,#000,transparent 76%)}
+@media(min-width:860px){.card{aspect-ratio:16/9;display:flex;flex-direction:column;justify-content:center}}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kicker{font-size:clamp(9px,1.05vw,11.5px);letter-spacing:.2em;text-transform:uppercase;
+  color:var(--accent);font-weight:700}
+.topright{font-size:clamp(9px,1vw,11px);letter-spacing:.18em;color:rgba(204,204,204,.68);
+  font-variant-numeric:tabular-nums}
+h1{font-size:clamp(28px,4.9vw,58px);line-height:1.05;margin:10px 0 12px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(19px,2.55vw,34px);line-height:1.16;margin:0;font-weight:800;letter-spacing:-.01em}
+.acc{color:var(--accent)}
+.chip{display:inline-block;font-size:clamp(9px,1.05vw,11.5px);font-weight:700;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--accent);background:rgba(0,191,255,.1);
+  border:1px solid rgba(0,191,255,.32);padding:6px 12px;border-radius:999px}
+.sub{color:#D6E4F5;font-size:clamp(12px,1.35vw,16px);line-height:1.5;margin:12px 0 14px;max-width:54ch}
+.meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--muted);
+  font-size:clamp(10.5px,1.1vw,13px)}
+.meta b{color:#fff}
+.meta .dot{opacity:.45}
+.cover-grid{display:grid;grid-template-columns:1fr auto;gap:clamp(12px,3vw,40px);align-items:center;
+  margin:auto 0}
+.cover-right{text-align:right;border-left:1px solid var(--line);padding-left:clamp(12px,2.4vw,32px)}
+.bigdate{font-size:clamp(46px,8.6vw,100px);font-weight:800;line-height:.9;letter-spacing:-.045em;
+  background:linear-gradient(180deg,#fff,#8FD8FF);-webkit-background-clip:text;background-clip:text;
+  color:transparent}
+.bigmonth{font-size:clamp(10px,1.15vw,13px);letter-spacing:.34em;text-transform:uppercase;
+  color:var(--accent);margin-top:6px}
+.days{font-size:clamp(11px,1.15vw,13.5px);color:#fff;margin-top:12px;font-weight:600}
+.clock{font-size:clamp(11px,1.15vw,13.5px);color:var(--muted);margin-top:2px}
+@media(max-width:719px){
+  .cover-grid{grid-template-columns:1fr}
+  .cover-right{border-left:0;border-top:1px solid var(--line);padding:12px 0 0;text-align:left;
+    display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+  .bigdate{font-size:42px}.bigmonth{margin:0}.days,.clock{margin:0}
+}
+.foot{display:flex;justify-content:space-between;gap:12px;margin-top:clamp(12px,1.9vw,24px);
+  padding-top:10px;border-top:1px solid var(--line);font-size:clamp(9.5px,1vw,11.5px);color:#fff}
+.foot .muted{color:rgba(204,204,204,.58)}
+.head-row{display:flex;align-items:center;gap:clamp(8px,1.4vw,16px);margin-top:6px}
+.icbox{flex:0 0 auto;width:clamp(34px,3.6vw,46px);height:clamp(34px,3.6vw,46px);border-radius:12px;
+  background:rgba(0,191,255,.1);border:1px solid rgba(0,191,255,.3);display:flex;align-items:center;
+  justify-content:center;color:var(--accent)}
+.ic{width:62%;height:62%}
+.rule{height:1px;background:linear-gradient(90deg,rgba(0,191,255,.55),rgba(120,170,255,.05));
+  margin:clamp(8px,1.3vw,15px) 0}
+.bullets{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(5px,.85vw,10px)}
+.bullets li{position:relative;padding-left:clamp(14px,1.5vw,20px);font-size:clamp(12.5px,1.32vw,17px);
+  line-height:1.5;color:#DCE7F5}
+.bullets li:before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;
+  background:var(--accent);transform:rotate(45deg)}
+.takeaway{margin-top:clamp(9px,1.4vw,17px);background:rgba(0,191,255,.07);
+  border:1px solid rgba(0,191,255,.22);border-radius:10px;padding:clamp(7px,1vw,13px) clamp(9px,1.2vw,16px);
+  font-size:clamp(11.5px,1.18vw,15px);line-height:1.45;color:#E8F6FF}
+.tk{display:inline-block;font-size:clamp(8.5px,.9vw,10.5px);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);font-weight:700;margin-right:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(7px,1vw,13px);
+  margin-top:clamp(10px,1.7vw,22px)}
+.tile{display:flex;align-items:center;gap:clamp(7px,.95vw,12px);background:rgba(255,255,255,.035);
+  border:1px solid rgba(120,170,255,.16);border-radius:12px;padding:clamp(7px,.95vw,14px)}
+.tile-ic{flex:0 0 auto;width:clamp(24px,2.5vw,34px);height:clamp(24px,2.5vw,34px);border-radius:9px;
+  background:rgba(0,191,255,.1);border:1px solid rgba(0,191,255,.28);display:flex;align-items:center;
+  justify-content:center;color:var(--accent)}
+.tile-txt{display:flex;flex-direction:column;min-width:0}
+.tile-n{font-size:clamp(8px,.82vw,10px);letter-spacing:.16em;color:var(--accent);font-weight:700}
+.tile-t{font-size:clamp(10px,1.02vw,13.5px);line-height:1.25;color:#EAF3FF;font-weight:600}
+.agenda-title{margin-top:clamp(8px,1.3vw,18px)}
+.close-title{font-size:clamp(24px,3.5vw,46px)}
+.bullets.big li{font-size:clamp(13px,1.45vw,19px)}
+.cta{margin:clamp(10px,1.5vw,20px) 0 0;color:var(--accent);font-weight:600;font-size:clamp(12px,1.25vw,16px)}
+.dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;
+  gap:7px;z-index:20}
+.dot-btn{width:8px;height:8px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.24);
+  cursor:pointer;transition:.25s}
+.dot-btn.on{background:var(--accent);box-shadow:0 0 0 3px rgba(0,191,255,.18)}
+.pager{position:fixed;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:10px;z-index:20;
+  pointer-events:none}
+.pager button{pointer-events:auto;width:34px;height:34px;border-radius:50%;
+  border:1px solid rgba(120,170,255,.3);background:rgba(10,10,42,.72);color:#DDEBFF;font-size:19px;
+  line-height:1;cursor:pointer}
+@media(max-width:719px){.dots{display:none}.pager{bottom:6px}}
+@media print{body{overflow:visible}.deck{height:auto;overflow:visible}.slide{min-height:auto;
+  page-break-after:always;padding:0}.card{aspect-ratio:auto;box-shadow:none}.dots,.pager{display:none}}
+
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+<section class="slide cover" id="s1">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Course Announcement</span><span class="topright">2 DAYS</span></div>
+    <div class="cover-grid">
+      <div class="cover-left">
+        <div class="chip">Master Modern Networks</div>
+        <h1>Network Design and <span class="acc">Security</span></h1>
+        <p class="sub">23-24 December 2026, Wednesday &amp; Thursday, 10:00 AM - 12:00 PM, Akram Ashraf</p>
+        <div class="meta">
+          <span><b>Akram Ashraf</b></span><span class="dot">·</span><span>Senior Network Engineer</span><span class="dot">·</span><span>10:00 AM - 12:00 PM</span>
+        </div>
+      </div>
+      <div class="cover-right">
+        <div class="bigdate">23-24</div>
+        <div class="bigmonth">December</div>
+        <div class="days">Wednesday &amp; Thursday</div>
+        <div class="clock">10:00 AM - 12:00 PM</div>
+      </div>
+    </div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Looking forward to seeing you</span></div>
+  </div>
+</section>
+<section class="slide" id="s2">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Course Content</span><span class="topright">02 / 12</span></div>
+    <h2 class="agenda-title">Nine topics, <span class="acc">two days</span></h2>
+    <div class="grid3"><div class="tile"><div class="tile-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/></svg></div><div class="tile-txt"><span class="tile-n">01</span><span class="tile-t">Network Design Basics</span></div></div><div class="tile"><div class="tile-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v6M5 17v-4h14v4"/></svg></div><div class="tile-txt"><span class="tile-n">02</span><span class="tile-t">VLAN &amp; Subnet</span></div></div><div class="tile"><div class="tile-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><div class="tile-txt"><span class="tile-n">03</span><span class="tile-t">Switching &amp; Routing</span></div></div><div class="tile"><div class="tile-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></div><div class="tile-txt"><span class="tile-n">04</span><span class="tile-t">Network Troubleshooting</span></div></div><div class="tile"><div class="tile-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><div class="tile-txt"><span class="tile-n">05</span><span class="tile-t">Network Security</span></div></div><div class="tile"><div class="tile-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="m10.2 10.2 8 8M15.5 15.5l2-2M18.5 18.5l2-2"/></svg></div><div class="tile-txt"><span class="tile-n">06</span><span class="tile-t">Network Access Control</span></div></div><div class="tile"><div class="tile-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg></div><div class="tile-txt"><span class="tile-n">07</span><span class="tile-t">Network Monitoring</span></div></div><div class="tile"><div class="tile-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4"/></svg></div><div class="tile-txt"><span class="tile-n">08</span><span class="tile-t">ACI Overview</span></div></div><div class="tile"><div class="tile-ic"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/></svg></div><div class="tile-txt"><span class="tile-n">09</span><span class="tile-t">Firewall Basics</span></div></div></div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">23-24 December 2026 · 10:00 AM - 12:00 PM</span></div>
+  </div>
+</section>
+<section class="slide" id="s3">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Network Design Basics</span><span class="topright">03 / 12</span></div>
+    <div class="head-row"><div class="icbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="M3 13l9 5 9-5"/></svg></div><h2>Key Elements of Network Design</h2></div>
+    <div class="rule"></div>
+    <ul class="bullets"><li>Layered architecture separates core, distribution, and access layers for scalability.</li><li>IP addressing plan uses hierarchical subnetting (e.g., /24 for access, /22 for distribution).</li><li>Redundant paths implemented with protocols like OSPF for fast convergence.</li><li>VLANs defined by IEEE 802.1Q tags to segment traffic and improve security.</li><li>Device placement follows a spine‑leaf topology in modern data center designs.</li></ul>
+    <div class="takeaway"><span class="tk">Takeaway</span>A well‑structured design simplifies management, enhances performance, and supports growth.</div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Topic 01 of 09</span></div>
+  </div>
+</section>
+<section class="slide" id="s4">
+  <div class="card">
+    <div class="topbar"><span class="kicker">VLAN &amp; Subnet</span><span class="topright">04 / 12</span></div>
+    <div class="head-row"><div class="icbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="4" rx="1"/><rect x="2" y="17" width="6" height="4" rx="1"/><rect x="16" y="17" width="6" height="4" rx="1"/><path d="M12 7v6M5 17v-4h14v4"/></svg></div><h2>VLANs and Subnetting Basics</h2></div>
+    <div class="rule"></div>
+    <ul class="bullets"><li>VLAN (IEEE 802.1Q) tags Ethernet frames to separate broadcast domains on the same physical switch.</li><li>Subnet mask defines the network portion of an IP address, e.g., /24 for 255.255.255.0.</li><li>A single switch can host multiple VLANs, each requiring a unique IP subnet for routing.</li><li>Inter‑VLAN routing is performed by a Layer‑3 device (router or L3 switch) using SVIs.</li><li>Typical corporate design: 10 VLANs for departments, each with a /24 subnet, aggregated via a core router.</li></ul>
+    <div class="takeaway"><span class="tk">Takeaway</span>VLANs segment traffic logically while subnets provide IP addressing boundaries for routing.</div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Topic 02 of 09</span></div>
+  </div>
+</section>
+<section class="slide" id="s5">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Switching &amp; Routing</span><span class="topright">05 / 12</span></div>
+    <div class="head-row"><div class="icbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></div><h2>Fundamentals of Switching and Routing</h2></div>
+    <div class="rule"></div>
+    <ul class="bullets"><li>Layer‑2 switching uses MAC address tables to forward frames within a LAN.</li><li>802.1Q VLAN tagging allows multiple virtual LANs over a single physical trunk.</li><li>OSPF (Open Shortest Path First) is a link‑state routing protocol for IP networks.</li><li>Layer‑3 switches combine hardware switching with routing capabilities for fast inter‑VLAN traffic.</li><li>Implement Spanning Tree Protocol (STP) to prevent loops and ensure a loop-free topology in switched networks.</li></ul>
+    <div class="takeaway"><span class="tk">Takeaway</span>Understanding how switches and routers handle traffic is essential for building scalable, secure networks.</div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Topic 03 of 09</span></div>
+  </div>
+</section>
+<section class="slide" id="s6">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Network Troubleshooting</span><span class="topright">06 / 12</span></div>
+    <div class="head-row"><div class="icbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></div><h2>Key Steps for Effective Issue Resolution</h2></div>
+    <div class="rule"></div>
+    <ul class="bullets"><li>Use ping (ICMP Echo) to verify Layer 3 connectivity between hosts.</li><li>Check VLAN tagging compliance with IEEE 802.1Q on trunk ports.</li><li>Validate OSPF adjacency state (Full/2-Way) using show ip ospf neighbor.</li><li>Inspect 802.1X authentication logs for port access failures.</li><li>Capture traffic with Wireshark to identify malformed packets or protocol mismatches.</li></ul>
+    <div class="takeaway"><span class="tk">Takeaway</span>Systematic testing of layers and protocols quickly isolates network faults.</div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Topic 04 of 09</span></div>
+  </div>
+</section>
+<section class="slide" id="s7">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Network Security</span><span class="topright">07 / 12</span></div>
+    <div class="head-row"><div class="icbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></div><h2>Fundamentals of Network Security</h2></div>
+    <div class="rule"></div>
+    <ul class="bullets"><li>802.1X provides port-based authentication for devices connecting to LAN switches.</li><li>ACLs (Access Control Lists) filter traffic based on IP address, protocol, and port numbers.</li><li>IPsec encrypts IP payloads for secure site‑to‑site VPN tunnels.</li><li>DMZ isolates public services (e.g., web servers) from the internal network.</li><li>SNMPv3 adds authentication and encryption to network management traffic.</li></ul>
+    <div class="takeaway"><span class="tk">Takeaway</span>Implement layered controls—authentication, encryption, segmentation, and monitoring—to protect network assets.</div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Topic 05 of 09</span></div>
+  </div>
+</section>
+<section class="slide" id="s8">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Network Access Control</span><span class="topright">08 / 12</span></div>
+    <div class="head-row"><div class="icbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="m10.2 10.2 8 8M15.5 15.5l2-2M18.5 18.5l2-2"/></svg></div><h2>Fundamentals of NAC</h2></div>
+    <div class="rule"></div>
+    <ul class="bullets"><li>NAC enforces policies based on device authentication before granting network access.</li><li>802.1X is the IEEE standard used for port‑based network access control.</li><li>RADIUS servers store credentials and authorize devices in NAC deployments.</li><li>Endpoint profiling (OS, MAC, posture) helps NAC assign appropriate VLANs.</li><li>Cisco ISE and Aruba ClearPass are common commercial NAC solutions.</li></ul>
+    <div class="takeaway"><span class="tk">Takeaway</span>NAC secures the network by verifying and authorizing every device before it connects.</div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Topic 06 of 09</span></div>
+  </div>
+</section>
+<section class="slide" id="s9">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Network Monitoring</span><span class="topright">09 / 12</span></div>
+    <div class="head-row"><div class="icbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2-5 3 10 2-5h7"/></svg></div><h2>Fundamentals of Network Monitoring</h2></div>
+    <div class="rule"></div>
+    <ul class="bullets"><li>SNMP (Simple Network Management Protocol) v2c is used to poll device metrics like interface counters.</li><li>NetFlow/IPFIX exports flow records from routers for traffic analysis and capacity planning.</li><li>Syslog (RFC 5424) centralizes log messages from switches, firewalls, and servers for event correlation.</li><li>ICMP Echo (ping) checks host reachability and round‑trip time, useful for basic health checks.</li><li>Network Performance Monitoring tools (e.g., Zabbix, PRTG) can trigger alerts when latency exceeds 100 ms.</li></ul>
+    <div class="takeaway"><span class="tk">Takeaway</span>Effective monitoring combines protocol data collection, flow analysis, and alerting to maintain network reliability.</div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Topic 07 of 09</span></div>
+  </div>
+</section>
+<section class="slide" id="s10">
+  <div class="card">
+    <div class="topbar"><span class="kicker">ACI Overview</span><span class="topright">10 / 12</span></div>
+    <div class="head-row"><div class="icbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4M6.5 10v4M17.5 10v4M10 17.5h4"/></svg></div><h2>ACI and Data Center Networking</h2></div>
+    <div class="rule"></div>
+    <ul class="bullets"><li>Cisco ACI uses a leaf‑spine architecture to provide predictable latency and scalability.</li><li>Endpoints are identified by EPG (Endpoint Group) policies, not by VLAN IDs.</li><li>APIC (Application Policy Infrastructure Controller) centrally manages fabric policies via REST APIs.</li><li>ACI supports VXLAN encapsulation with 24‑bit VNID for multi‑tenant isolation.</li><li>Integration with OSPF and BGP enables seamless routing between ACI fabric and external networks.</li></ul>
+    <div class="takeaway"><span class="tk">Takeaway</span>ACI simplifies data‑center provisioning by abstracting network policies from physical topology.</div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Topic 08 of 09</span></div>
+  </div>
+</section>
+<section class="slide" id="s11">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Firewall Basics</span><span class="topright">11 / 12</span></div>
+    <div class="head-row"><div class="icbox"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M3 15h18M9 5v5M15 10v5M9 15v4"/></svg></div><h2>Fundamentals of Network Firewalls</h2></div>
+    <div class="rule"></div>
+    <ul class="bullets"><li>A firewall is a packet-filtering device that enforces security policies at OSI Layer 3/4.</li><li>Stateful firewalls track connection states to allow return traffic without explicit rules.</li><li>Next‑generation firewalls (NGFW) integrate deep packet inspection and application‑level filtering (e.g., HTTP, DNS).</li><li>Common firewall policies use ACLs based on IP address, port number, and protocol (TCP/UDP).</li><li>In a typical enterprise, the perimeter firewall zones are: Internet ↔ DMZ ↔ Internal LAN.</li></ul>
+    <div class="takeaway"><span class="tk">Takeaway</span>Firewalls control traffic flow by applying rule‑based inspection at network and application layers.</div>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">Topic 09 of 09</span></div>
+  </div>
+</section>
+<section class="slide closing" id="s12">
+  <div class="card">
+    <div class="topbar"><span class="kicker">Key Takeaways</span><span class="topright">12 / 12</span></div>
+    <div class="chip">Key Takeaways</div>
+    <h2 class="close-title">What You’ll Gain</h2>
+    <div class="rule"></div>
+    <ul class="bullets big"><li>Design resilient network architectures</li><li>Implement robust firewall and intrusion prevention strategies</li><li>Implement Network Access Control (NAC) and secure endpoint devices</li><li>Apply best practices for network monitoring and incident response</li></ul>
+    <p class="cta">Join us to enhance your network design and security skills.</p>
+    <div class="foot"><span>Akram Ashraf — Senior Network Engineer</span><span class="muted">23-24 December 2026 · 10:00 AM - 12:00 PM</span></div>
+  </div>
+</section>
+</main>
+<nav class="dots" id="dots"><button class="dot-btn on" data-i="1" aria-label="Slide 1"></button><button class="dot-btn" data-i="2" aria-label="Slide 2"></button><button class="dot-btn" data-i="3" aria-label="Slide 3"></button><button class="dot-btn" data-i="4" aria-label="Slide 4"></button><button class="dot-btn" data-i="5" aria-label="Slide 5"></button><button class="dot-btn" data-i="6" aria-label="Slide 6"></button><button class="dot-btn" data-i="7" aria-label="Slide 7"></button><button class="dot-btn" data-i="8" aria-label="Slide 8"></button><button class="dot-btn" data-i="9" aria-label="Slide 9"></button><button class="dot-btn" data-i="10" aria-label="Slide 10"></button><button class="dot-btn" data-i="11" aria-label="Slide 11"></button><button class="dot-btn" data-i="12" aria-label="Slide 12"></button></nav>
+<div class="pager"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.querySelectorAll('.slide'));
+  var dots=[].slice.call(document.querySelectorAll('.dot-btn'));
+  var cur=0;
+  function go(i){ i=Math.max(0,Math.min(slides.length-1,i));
+    slides[i].scrollIntoView({behavior:'smooth',block:'start'}); }
+  function setCur(i){ cur=i; dots.forEach(function(d,j){ d.classList.toggle('on', j===i); }); }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(en.isIntersecting) setCur(slides.indexOf(en.target)); });
+    },{threshold:.55});
+    slides.forEach(function(s){ io.observe(s); });
+  }
+  dots.forEach(function(d){ d.addEventListener('click',function(){ go(parseInt(d.dataset.i,10)-1); }); });
+  var p=document.getElementById('prev'), n=document.getElementById('next');
+  if(p) p.addEventListener('click',function(){ go(cur-1); });
+  if(n) n.addEventListener('click',function(){ go(cur+1); });
+  window.addEventListener('keydown',function(e){
+    if(e.key==='ArrowDown'||e.key==='ArrowRight'||e.key===' '){ e.preventDefault(); go(cur+1); }
+    if(e.key==='ArrowUp'||e.key==='ArrowLeft'){ e.preventDefault(); go(cur-1); }
+  });
+  setCur(0);
+})();
+
+</script>
+</body>
+</html>
