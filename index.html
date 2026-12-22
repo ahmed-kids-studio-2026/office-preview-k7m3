@@ -2985,6 +2985,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
          addMsg('خطوة '+o.n+' ('+o.owner+') فشلت: '+o.error,'sys');
         } else if(o.type==='skip'){
          addMsg('خطوة '+o.n+' ('+o.owner+') اتخطت — سقف الوقت','sys');
+        } else if(o.type==='final'){
+         addMsg('النتيجة النهائية:\n'+o.text,'sys');
         } else if(o.type==='summary'){
          addMsg(o.summary,'sys');
         } else if(o.type==='fatal'){
